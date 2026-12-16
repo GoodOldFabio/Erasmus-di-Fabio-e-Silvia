@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erasmus València 2026–27 · Fabio Andreassi</title>
+  <meta name="description" content="Calendario completo lezioni, esami, guida materie e sync in tempo reale con la Universitat de València (Spring 2027).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">UV</div>
+        <div>
+          <h1>Erasmus València 2026–27</h1>
+          <p class="brand-sub">Fabio Andreassi · 2° Semestre (1 Feb – 2 Lug 2027) · Exp. 3146</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="liveSyncBtn" class="btn btn-primary" type="button" title="Interroga in tempo reale le 4 pagine ufficiali www.uv.es">
+          ↻ Aggiorna LIVE da UV.es
+        </button>
+        <button id="exportIcsBtn" class="btn btn-secondary" type="button" title="Scarica file .ics per Google Calendar o Apple Calendar">
+          ⬇ Esporta .ics
+        </button>
+        <label id="pill36510" class="switch-pill" title="Di default nascosta perché tenuta solo per approvare il Learning Agreement">
+          <input type="checkbox" id="toggle36510">
+          <span>Mostra Digital Business (solo LA)</span>
+        </label>
+        <label id="pillDyslexia" class="switch-pill" title="Aumenta spaziatura e dimensione del testo per lettura facilitata">
+          <input type="checkbox" id="toggleDyslexia">
+          <span>Alta Leggibilità</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Sync Status Strip -->
+  <div class="sync-bar" role="status" aria-live="polite">
+    <div class="container sync-bar-inner">
+      <div>
+        <span id="statusDot" class="status-dot"></span>
+        <span id="statusText">Caricamento dati...</span>
+      </div>
+      <div>
+        <strong>Nota:</strong> <em>Digital Business Creation (36510)</em> è esclusa di default (non frequentata, solo per LA).
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Toast Notification for Live Sync / ICS -->
+    <div id="syncToast" class="toast" role="alert"></div>
+
+    <!-- KPI Summary Strip -->
+    <section id="kpiGrid" class="kpi-grid" aria-label="Riepilogo Erasmus"></section>
+
+    <!-- Main Tab Navigation -->
+    <nav class="tabs-nav" aria-label="Sezioni applicazione">
+      <button class="tab-btn active" data-tab="calendar" type="button">📅 Calendario (Feb–Lug)</button>
+      <button class="tab-btn" data-tab="timeline" type="button">📋 Tutte le Lezioni &amp; Esami</button>
+      <button class="tab-btn" data-tab="guides" type="button">📚 Guida Materie</button>
+      <button class="tab-btn" data-tab="logistics" type="button">🚊 Spostamenti, Esami &amp; Dislessia</button>
+    </nav>
+
+    <!-- TAB 1: Monthly Interactive Calendar -->
+    <section id="panel-calendar" class="tab-panel active">
+      <div class="month-bar">
+        <div id="monthPills" class="month-pills" role="tablist" aria-label="Seleziona mese"></div>
+      </div>
+
+      <div id="calFilterBar" class="filter-bar" aria-label="Filtra calendario"></div>
+
+      <div class="calendar-layout">
+        <div class="cal-card">
+          <div class="cal-weekdays" aria-hidden="true">
+            <div>Lun</div>
+            <div>Mar</div>
+            <div>Mer</div>
+            <div>Gio</div>
+            <div>Ven</div>
+            <div>Sab</div>
+            <div>Dom</div>
+          </div>
+          <div id="calGrid" class="cal-grid"></div>
+        </div>
+
+        <aside id="dayDetailPanel" class="detail-panel" aria-label="Dettaglio giorno selezionato"></aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: Weekly Rhythm + Complete Chronological Timeline -->
+    <section id="panel-timeline" class="tab-panel">
+      <div class="section-card">
+        <h2>🗓️ La tua Settimana Tipo (Febbraio – Maggio 2027)</h2>
+        <p class="section-lead">
+          Schema rapido del ritmo settimanale: <strong>Martedì è 100% libero tutto il semestre</strong>, il Mercoledì resti sempre a Burjassot, mentre Giovedì e Venerdì alterni Tarongers e Burjassot. Le materie ETSE (<em>Databases</em> e <em>Data Visualisation</em>) hanno date mirate: controlla sotto la timeline esatta giorno per giorno.
+        </p>
+        <div id="weeklyGrid" class="weekly-grid"></div>
+      </div>
+
+      <div class="section-card">
+        <h2>📋 Tutte le Lezioni, Laboratori, Festività ed Esami fino al 2 Luglio 2027</h2>
+        <p class="section-lead">
+          Elenco cronologico completo e ricercabile per aula, docente, lingua, campus o materia.
+        </p>
+        <div class="timeline-controls">
+          <input id="tlSearch" class="search-input" type="search" placeholder="Cerca aula, docente, inglese, R, S207, maggio..." aria-label="Cerca nella timeline">
+          <span id="tlCount" style="font-size:0.86rem;font-weight:700;color:var(--text-muted)"></span>
+        </div>
+        <div id="tlFilterBar" class="filter-bar"></div>
+        <div id="timelineContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Course Guides -->
+    <section id="panel-guides" class="tab-panel">
+      <div class="section-card" style="margin-bottom:18px">
+        <h2>📚 Indicazioni Complete per Ogni Materia</h2>
+        <p class="section-lead" style="margin:0">
+          Qui trovi tutto quello che ti serve per ogni insegnamento del tuo piano di studi UV 2026–27: <strong>dove andare</strong> (campus, aula e Google Maps), <strong>lingua</strong>, <strong>docenti aggiornati live</strong>, <strong>programma sintetico</strong> ("cosa si fa"), <strong>come si supera l'esame</strong> e i <strong>link ufficiali</strong> alle <em>Guías Docentes</em>.
+        </p>
+      </div>
+      <div id="courseGuidesStack" class="course-stack"></div>
+    </section>
+
+    <!-- TAB 4: Logistics, Exams & UVdisability -->
+    <section id="panel-logistics" class="tab-panel">
+      <!-- Exams Summary -->
+      <div class="section-card">
+        <h2>🎓 Riepilogo Date Esami (1ª e 2ª Convocatòria 2027)</h2>
+        <p class="section-lead">
+          Date e orari ufficiali sincronizzati direttamente dalle schede UV. Tutte le 3 materie seguite sono ben distanziate tra loro!
+        </p>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Data &amp; Ora</th>
+                <th>Appello</th>
+                <th>Materia &amp; Riconoscimento UniPa</th>
+                <th>Campus</th>
+                <th>Distanza</th>
+              </tr>
+            </thead>
+            <tbody id="examsSummaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <!-- Campus Transit Guide -->
+        <div class="section-card">
+          <h2>🚊 Spostamento tra Campus: Tarongers ↔ Burjassot</h2>
+          <p class="section-lead">
+            Le tue 3 materie attive sono divise tra <strong>Campus dels Tarongers</strong> (<em>Sampling and Surveys</em>) e <strong>ETSE-UV Burjassot</strong> (<em>Databases</em> e <em>Data Visualisation</em>).
+          </p>
+          <ul class="clean-list">
+            <li><strong>Tram Metrovalencia Linea 4 (consigliato):</strong> sali a <em>Tarongers – Ernest Lluch</em> (davanti ad Aulari Sud) e scendi a <em>Vicent Andrés Estellés</em> o <em>TVV</em> (~30–35 min porta-a-porta, corse frequenti).</li>
+            <li><strong>Bus EMT Linea 63:</strong> collega direttamente Blasco Ibáñez / Tarongers con il Campus di Burjassot (utile come alternativa se il tram è pieno).</li>
+            <li><strong>Venerdì (comodo!):</strong> finisci alle 10:30 a Tarongers → hai <strong>60 minuti</strong> per Databases (6 venerdì) o <strong>7 ore</strong> per il Lab in inglese di Data Visualisation (7 venerdì).</li>
+            <li><strong>Giovedì (punto critico — 30 minuti):</strong> <em>Sampling and Surveys</em> finisce alle 14:30 ad Aulari Sud e <em>Data Visualisation</em> inizia alle 15:00 a Burjassot.</li>
+          </ul>
+          <div class="transfer-box tight" style="margin-top:12px">
+            <strong>⚠️ I <span id="tightCountBadge"></span> con transito stretto (14:30 → 15:00):</strong>
+            <div id="tightThursdaysList" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
+            <p style="margin:8px 0 0">
+              <strong>Strategia anti-stress:</strong> alla prima lezione avvisa la Prof.ssa Cristina Portalés Ricart / Prof. Fernando Mateo Jiménez che arrivi da Tarongers con il Tram L4 (oppure chiedi al Prof. Díaz Boils se puoi uscire 5–10 minuti prima il giovedì).
+            </p>
+          </div>
+          <div class="course-links">
+            <a class="btn btn-secondary" href="https://www.google.com/maps/dir/Aulari+Sud+Universitat+de+Valencia/ETSE+Universitat+de+Valencia+Burjassot/" target="_blank" rel="noopener">🗺️ Percorso Google Maps (Tarongers → ETSE) ↗</a>
+          </div>
+        </div>
+
+        <!-- UVdisability / Dyslexia Support -->
+        <div class="section-card">
+          <h2>🧩 Supporto Dislessia — UVdisability</h2>
+          <p class="section-lead">
+            La Universitat de València ha un servizio dedicato molto efficiente per studenti con DSA/dislessia. Questa checklist salva automaticamente i tuoi progressi nel browser.
+          </p>
+          <p style="margin:0 0 10px;font-size:0.9rem">
+            📧 Email ufficiale: <a href="mailto:updestudiantes@uv.es"><strong>updestudiantes@uv.es</strong></a><br>
+            🌐 Portale: <a href="https://www.uv.es/uvdisability" target="_blank" rel="noopener">www.uv.es/uvdisability ↗</a>
+          </p>
+          <ul id="dyslexiaChecklist" class="checklist"></ul>
+        </div>
+      </div>
+
+      <!-- Academic Milestones & Holidays -->
+      <div class="section-card">
+        <h2>📆 Scadenze Amministrative &amp; Festività UV 2026–27</h2>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Periodo / Data</th>
+                <th>Evento</th>
+                <th>Dettagli</th>
+              </tr>
+            </thead>
+            <tbody id="milestonesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Dati estratti dalle schede ufficiali <strong>Universitat de València 2026–27</strong> e dalle <em>Guías Docentes</em> ufficiali · Aggiornamento automatico giornaliero via GitHub Actions + sincronizzazione LIVE dal browser via API UV (<code>CORS: *</code>).
+    </div>
+  </footer>
+
+  <!-- Offline fallback snapshot (generated by scripts/fetch_uv_data.py) -->
+  <script src="data/fallback-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

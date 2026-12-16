@@ -1,0 +1,60 @@
+name: Sync UV.es & Deploy GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  schedule:
+    # Controlla automaticamente ogni mattina alle 06:00 UTC (07:00/08:00 València)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-and-uv-sync"
+  cancel-in-progress: false
+
+jobs:
+  sync-uv-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch live schedules & exams from www.uv.es
+        run: python3 scripts/fetch_uv_data.py
+
+      - name: Commit updated UV snapshot if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet data/schedule.json data/fallback-data.js; then
+            git add data/schedule.json data/fallback-data.js
+            git commit -m "chore: aggiorna orari ed esami da UV.es ($(date -u +'%Y-%m-%d'))"
+            git push
+          else
+            echo "Nessuna variazione rilevata sulle pagine ufficiali UV.es."
+          fi
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
