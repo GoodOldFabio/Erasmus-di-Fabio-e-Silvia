@@ -6,12 +6,15 @@ window.UV_FALLBACK_DATA = {
     "uvExp": "3146",
     "uvNif": "M95319798",
     "uvPlan": "1832 — Movilidad entrante Facultat d'Economia",
+    "githubRepo": "GoodOldFabio/Erasmus-di-Fabio-e-Silvia",
+    "officialCalendarUrl": "https://www.uv.es/uvweb/economia/es/estudios-grado-/grado-/calendario-academico/calendario-facultad-economia-1285848529241.html",
+    "aulaVirtualUrl": "https://aulavirtual.uv.es/",
     "academicYear": "2026-27",
     "semester": "2° Quadrimestre (Spring 2027)",
     "termStart": "2027-02-01",
     "classesEnd": "2027-05-21",
     "erasmusEnd": "2027-07-02",
-    "generatedAt": "2026-12-16T13:51:12+00:00",
+    "generatedAt": "2026-12-16T14:09:07+00:00",
     "source": "Universitat de València — Live Official Endpoints"
   },
   "courses": [
@@ -20,6 +23,7 @@ window.UV_FALLBACK_DATA = {
       "nameEn": "Sampling and Surveys",
       "nameIt": "Indagini Campionarie",
       "nameEs": "Muestreos y Encuestas",
+      "shortDesc": "Campionamento da popolazioni finite (SRS, stratificato, cluster), stimatori Horvitz-Thompson e survey con coding pratico in R.",
       "ects": 6,
       "attending": true,
       "priority": "Priorità Massima",
@@ -40,22 +44,37 @@ window.UV_FALLBACK_DATA = {
       ],
       "subgroupLabels": {
         "BI-T": "Teoria (Aula)",
-        "BI-I1": "Pratica Informatica (R)"
+        "BI-I1": "Pratica R (Valutazione Continua 40%)"
       },
+      "continuousEvalSubgroups": [
+        "BI-I1"
+      ],
+      "continuousEvalNote": "Tutte le consegne pratiche (30% problemi + 40% coding in R) si svolgono IN PRESENZA durante il semestre.",
       "examSubgroup": "BI-T",
-      "unipaMatch": "22733 — Indagini Campionarie (6 CFU, esame con voto)",
+      "unipaMatch": "22733 — Indagini Campionarie e Sondaggi Demoscopici (6 CFU, voto)",
+      "unipaSchede": [
+        {
+          "code": "22733",
+          "title": "Indagini Campionarie e Sondaggi Demoscopici",
+          "cfu": 6,
+          "prof": "Prof.ssa Ornella Giambalvo (UniPa)",
+          "pageUrl": "https://www.unipa.it/dipartimenti/seas/cds/statisticaperlanalisideidati2131/?template=responsive&pagina=insegnamento&idInsegnamento=186341&idDocente=158778&idCattedra=182546",
+          "pdfUrl": "https://offertaformativa.unipa.it/offweb/schedaTrasparenza?lingua=ITA&oidCurrInsegnamento=186341",
+          "summary": "Campionamento casuale semplice e stratificato (stima media, proporzione, totale, allocazione), questionario e raccolta dati (Excel/SAS). Nota: i link PDF UniPa si aprono dopo aver visitato la pagina dell'insegnamento."
+        }
+      ],
       "software": [
         "R (RStudio)",
-        "Calcolo statistico per popolazioni finite"
+        "Stimatori su popolazioni finite"
       ],
       "syllabus": [
-        "Concetti base: popolazione, lista di campionamento (frame), errore campionario, bias e mancata copertura",
-        "Campionamento casuale, probabilità di inclusione, stimatori, non distorsione, MSE e intervalli di confidenza",
-        "Metodi generali di selezione: stimatore di Hansen-Hurwitz e stimatore di Horvitz-Thompson",
-        "Campionamento Casuale Semplice (SRS con e senza reimmissione) e stima delle varianze",
-        "Campionamento Sistematico, Stratificato (allocazione e stima varianze) e a Grappoli (Cluster, ICC, Design Effect)",
-        "Campionamento non probabilistico / pseudo-casuale (per aree, random route, quote, snowball)",
-        "Indagini tramite questionario: fasi della survey, progettazione domande, gestione non-risposte, qualità dati e report"
+        "Popolazione, lista di campionamento (frame), errore campionario, bias e mancata copertura",
+        "Campionamento casuale, probabilità di inclusione, stimatori, non distorsione, MSE e IC",
+        "Metodi generali: stimatore di Hansen-Hurwitz e Horvitz-Thompson",
+        "Campionamento Casuale Semplice (SRS con e senza reimmissione) e stima varianze",
+        "Campionamento Sistematico, Stratificato e a Grappoli (Cluster, ICC, Design Effect)",
+        "Campionamento non probabilistico / pseudo-casuale (aree, random route, quote, snowball)",
+        "Survey e questionario: fasi, domande, gestione non-risposte, qualità dati e report"
       ],
       "evaluation": {
         "summary": "30% Esame finale + 30% Problemi pratici in classe + 40% Esercizi pratici con R",
@@ -67,37 +86,53 @@ window.UV_FALLBACK_DATA = {
           },
           {
             "weight": "30%",
-            "label": "Attività pratiche (problem-solving)",
-            "detail": "Consegne svolte in presenza durante il semestre."
+            "label": "Problemi pratici (in presenza)",
+            "detail": "Attività di problem-solving consegnate durante il corso."
           },
           {
             "weight": "40%",
-            "label": "Esercizi pratici in R",
-            "detail": "Coding in R svolto in presenza (aula informatica)."
+            "label": "Coding pratico in R (in presenza)",
+            "detail": "Esercizi svolti al computer in Aula Informatica S102."
           }
         ],
         "warnings": [
-          "Tutte le attività consegnabili (problemi + codice R) si svolgono IN PRESENZA.",
-          "Il docente può richiedere una breve difesa o spiegazione orale di alcune consegne per verificarne l'autorialità.",
-          "Ottimo vantaggio per te: lavori già molto bene in R e il 70% del voto si costruisce con la pratica durante il semestre!"
+          "Tutte le attività consegnabili (problemi + R) si svolgono IN PRESENZA.",
+          "Il docente può chiedere una breve difesa orale delle consegne per verificarne l'autorialità.",
+          "Ottimo vantaggio: il 70% del voto si costruisce con la pratica durante il semestre (e in R vai forte!)."
         ]
       },
       "tips": [
-        "Unico docente (Prof. Joaquín Díaz Boils) sia per teoria (gio) sia per laboratorio R (ven): presentati subito a inizio febbraio e accenna alla certificazione dislessia (UVdisability) e alla possibilità di svolgere verifiche/esami in inglese se ti aiuta.",
-        "Il giovedì finisci alle 14:30 ad Aulari Sud e (nei 13 giovedì con lezione ETSE) hai Data Visualisation alle 15:00 a Burjassot: tieni d'occhio gli avvisi arancioni nel calendario!",
-        "Il venerdì finisci alle 10:30 ad Aulari Sud e hai Databases alle 11:30 a Burjassot (solo in alcune date specifiche): hai 1 ora piena, perfetta per il Tram L4!"
+        "Unico docente (Prof. Joaquín Díaz Boils) per teoria e lab R: presentati a inizio febbraio con l'ITA UVdisability.",
+        "Il giovedì finisci alle 14:30 ad Aulari Sud e (nei 13 giovedì con lezione ETSE) hai Data Visualisation alle 15:00 a Burjassot.",
+        "Il venerdì finisci alle 10:30: hai 1 ora piena per Databases (6 venerdì) o 7 ore libere prima del lab inglese di Data Vis (7 venerdì)."
       ],
       "classTime": {
         "startDate": "2027-02-01",
         "endDate": "2027-05-21"
       },
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
+      ],
+      "professorContacts": [
+        {
+          "name": "Joaquín Díaz Boils",
+          "email": "joaquin.diaz@uv.es",
+          "phone": "+34 96 382 84 24",
+          "office": "Despatx 2E09 — Facultat d'Economia (Tarongers)",
+          "department": "Departament d'Economia Aplicada",
+          "tutoring": "Martedì 09:00–12:00 (+ tutorías elettroniche via Aula Virtual / email)",
+          "directoryUrl": "https://www.uv.es/uvweb/universidad/es/directorio-1285845048380.html",
+          "subgroups": [
+            "BI-I1",
+            "BI-T"
+          ]
+        }
       ],
       "subgroupDetails": [
         {
           "subgroup": "BI-T",
           "label": "Teoria (Aula)",
+          "isContinuousEval": false,
           "langCode": "ES",
           "lang": "Spagnolo",
           "rooms": [
@@ -107,13 +142,14 @@ window.UV_FALLBACK_DATA = {
             "Giovedì 12:30–14:30"
           ],
           "professors": [
-            "Joaquin Diaz Boils"
+            "Joaquín Díaz Boils"
           ],
           "sessionCount": 14
         },
         {
           "subgroup": "BI-I1",
-          "label": "Pratica Informatica (R)",
+          "label": "Pratica R (Valutazione Continua 40%)",
+          "isContinuousEval": true,
           "langCode": "ES",
           "lang": "Spagnolo",
           "rooms": [
@@ -123,7 +159,7 @@ window.UV_FALLBACK_DATA = {
             "Venerdì 08:30–10:30"
           ],
           "professors": [
-            "Joaquin Diaz Boils"
+            "Joaquín Díaz Boils"
           ],
           "sessionCount": 13
         }
@@ -165,6 +201,7 @@ window.UV_FALLBACK_DATA = {
       "nameEn": "Databases",
       "nameIt": "Basi di Dati",
       "nameEs": "Bases de datos",
+      "shortDesc": "Modellazione Entità/Relazione, modello e algebra relazionale, SQL (DDL/DML), normalizzazione e laboratori pratici DBMS.",
       "ects": 6,
       "attending": true,
       "priority": "Priorità Alta",
@@ -173,7 +210,7 @@ window.UV_FALLBACK_DATA = {
       "colorSoft": "#EAFAF4",
       "colorBorder": "#86D8C0",
       "campus": "Burjassot",
-      "campusFull": "Campus de Burjassot-Paterna — ETSE-UV (Escola Tècnica Superior d'Enginyeria)",
+      "campusFull": "Campus de Burjassot-Paterna — ETSE-UV",
       "address": "Av. de la Universitat, s/n, 46100 Burjassot (València)",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ETSE+Universitat+de+Valencia+Burjassot",
       "degree": "Grado en Ciencia de Datos (ETSE-UV)",
@@ -186,53 +223,69 @@ window.UV_FALLBACK_DATA = {
       ],
       "subgroupLabels": {
         "A-T": "Teoria (Aula)",
-        "A-P": "Pratica in Aula",
-        "A-L5": "Laboratorio Informatico"
+        "A-P": "Pratica in Aula (Continua 20%)",
+        "A-L5": "Lab Informatico (Obbligatorio 30%)"
       },
+      "continuousEvalSubgroups": [
+        "A-L5",
+        "A-P"
+      ],
+      "continuousEvalNote": "I 7 laboratori A-L5 (30%, frequenza OBBLIGATORIA) e le attività in aula SE3 (20%) NON sono recuperabili in 2ª convocatòria!",
       "examSubgroup": "A-T",
-      "unipaMatch": "01525 — Basi di Dati (6 CFU, esame con voto)",
+      "unipaMatch": "01525 — Basi di Dati (6 CFU, voto)",
+      "unipaSchede": [
+        {
+          "code": "01525",
+          "title": "Basi di Dati (CdS 2131)",
+          "cfu": 6,
+          "prof": "Prof. Vincenzo Agate (2131) / Prof. Giampaolo Cervone (2467)",
+          "pageUrl": "https://www.unipa.it/dipartimenti/seas/cds/statisticaperlanalisideidati2131/?pagina=insegnamenti",
+          "pdfUrl": "https://offertaformativa.unipa.it/offweb/schedaTrasparenza?lingua=ITA&oidCurrInsegnamento=186333",
+          "summary": "Modello relazionale, Algebra relazionale, SQL (DDL/DML, join, viste, query nidificate), progettazione concettuale E/R e traduzione logica."
+        }
+      ],
       "software": [
         "SQL (DDL & DML)",
-        "DBMS relazionale (es. Oracle / PostgreSQL / MySQL in lab)",
+        "DBMS relazionale in laboratorio",
         "Modellazione E/R"
       ],
       "syllabus": [
-        "Introduzione: sistemi informativi, architettura DBMS, progettazione concettuale, logica e fisica",
-        "Modello Entità/Relazione (E/R) ed E/R esteso: entità, attributi, relazioni, vincoli e aggregazione",
+        "Sistemi informativi, architettura DBMS, progettazione concettuale, logica e fisica",
+        "Modello Entità/Relazione (E/R) ed E/R esteso: entità, attributi, relazioni, vincoli, aggregazione",
         "Modello Relazionale e Algebra Relazionale",
         "Linguaggio SQL: Data Definition Language (DDL) e Data Manipulation Language (DML)",
-        "Teoria della Normalizzazione per la progettazione di database relazionali (1NF, 2NF, 3NF, BCNF)",
-        "Progettazione fisica: strutture di memorizzazione, transazioni, proprietà ACID e linguaggi di markup"
+        "Teoria della Normalizzazione (1NF, 2NF, 3NF, BCNF)",
+        "Progettazione fisica: memorizzazione, transazioni, proprietà ACID e linguaggi di markup"
       ],
       "evaluation": {
-        "summary": "50% Esame scritto finale (min. 5/10) + 30% Laboratorio obbligatorio + 20% Valutazione continua",
+        "summary": "50% Esame scritto (min. 5/10) + 30% Lab obbligatorio + 20% Valutazione continua",
         "items": [
           {
             "weight": "50%",
             "label": "Esame scritto finale (SE1)",
-            "detail": "Unica prova teorico-pratica finale. Soglia minima obbligatoria: 5/10."
+            "detail": "Unica prova finale teorico-pratica. Minimo obbligatorio: 5/10."
           },
           {
             "weight": "30%",
-            "label": "Laboratorio informatico (SE2)",
-            "detail": "Esercizi al computer in aula LE 2.0.1. Frequenza obbligatoria (salvo assenza giustificata). NON recuperabile."
+            "label": "Laboratorio A-L5 (SE2)",
+            "detail": "7 sessioni in LAB LE 2.0.1. Frequenza OBBLIGATORIA. NON recuperabile."
           },
           {
             "weight": "20%",
             "label": "Valutazione continua (SE3)",
-            "detail": "Domande, esercizi e discussioni in classe (individuali/gruppo). NON recuperabile."
+            "detail": "Domande/esercizi discussi in classe (individuali/team). NON recuperabile."
           }
         ],
         "warnings": [
-          "Soglia minima all'esame scritto (SE1): almeno 5 su 10 per superare il corso.",
-          "I 7 laboratori del mercoledì (A-L5, 11:30–14:30) hanno frequenza OBBLIGATORIA e valgono il 30% NON recuperabile!",
-          "In 2ª convocatòria (29 giugno), l'esame scritto vale il 70% (min. 5/10) + il 30% già acquisito in laboratorio (SE2)."
+          "Soglia minima 5/10 all'esame scritto finale (SE1).",
+          "NON saltare i 7 laboratori del mercoledì (11:30–14:30): frequenza obbligatoria, 30% NON recuperabile!",
+          "In 2ª convocatòria (29 giugno): esame scritto 70% (min. 5/10) + 30% già ottenuto in laboratorio (SE2)."
         ]
       },
       "tips": [
-        "Super comodo: hai la stessa docente (Prof.ssa Ariadna Fuertes Seder) per Teoria (A-T), Pratica (A-P) e Laboratorio (A-L5)!",
-        "Le lezioni ETSE NON sono ogni settimana fissa: segui esattamente le date nel calendario (alcuni venerdì non c'è lezione, e i laboratori sono 7 mercoledì mirati subito dopo la teoria delle 09:00–11:00).",
-        "Il mercoledì fai tutto a Burjassot senza spostarti di campus: 09:00–11:00 (AULA AE 4.3) e poi 11:30–14:30 (LAB LE 2.0.1) nelle 7 giornate di laboratorio."
+        "Stessa docente (Prof.ssa Ariadna Fuertes Seder) per teoria, pratica e laboratorio!",
+        "Il mercoledì resti sempre a Burjassot: 09:00–11:00 (AE 4.3) e poi 11:30–14:30 (LE 2.0.1) nelle 7 giornate di lab.",
+        "Le date ETSE non sono fisse ogni settimana: controlla la griglia settimanale per i venerdì liberi."
       ],
       "classTime": {
         "startDate": "2027-02-03",
@@ -241,10 +294,27 @@ window.UV_FALLBACK_DATA = {
       "professors": [
         "Ariadna Fuertes Seder"
       ],
+      "professorContacts": [
+        {
+          "name": "Ariadna Fuertes Seder",
+          "email": "ariadna.fuertes@uv.es",
+          "phone": "+34 963 543 565",
+          "office": "ETSE-UV — Departament d'Informàtica (Burjassot)",
+          "department": "Departament d'Informàtica",
+          "tutoring": "Orari pubblicati su Aula Virtual a inizio semestre · sempre disponibile su appuntamento via email",
+          "directoryUrl": "https://www.uv.es/uvweb/universidad/es/directorio-1285845048380.html",
+          "subgroups": [
+            "A-T",
+            "A-P",
+            "A-L5"
+          ]
+        }
+      ],
       "subgroupDetails": [
         {
           "subgroup": "A-T",
           "label": "Teoria (Aula)",
+          "isContinuousEval": false,
           "langCode": "ES",
           "lang": "Spagnolo",
           "rooms": [
@@ -262,7 +332,8 @@ window.UV_FALLBACK_DATA = {
         },
         {
           "subgroup": "A-P",
-          "label": "Pratica in Aula",
+          "label": "Pratica in Aula (Continua 20%)",
+          "isContinuousEval": true,
           "langCode": "ES",
           "lang": "Spagnolo",
           "rooms": [
@@ -280,7 +351,8 @@ window.UV_FALLBACK_DATA = {
         },
         {
           "subgroup": "A-L5",
-          "label": "Laboratorio Informatico",
+          "label": "Lab Informatico (Obbligatorio 30%)",
+          "isContinuousEval": true,
           "langCode": "ES",
           "lang": "Spagnolo",
           "rooms": [
@@ -308,7 +380,7 @@ window.UV_FALLBACK_DATA = {
           "start": "09:00",
           "end": "",
           "campus": "Burjassot",
-          "location": "Campus de Burjassot-Paterna — ETSE-UV (Escola Tècnica Superior d'Enginyeria)",
+          "location": "Campus de Burjassot-Paterna — ETSE-UV",
           "attending": true
         },
         {
@@ -322,7 +394,7 @@ window.UV_FALLBACK_DATA = {
           "start": "09:00",
           "end": "",
           "campus": "Burjassot",
-          "location": "Campus de Burjassot-Paterna — ETSE-UV (Escola Tècnica Superior d'Enginyeria)",
+          "location": "Campus de Burjassot-Paterna — ETSE-UV",
           "attending": true
         }
       ]
@@ -332,6 +404,7 @@ window.UV_FALLBACK_DATA = {
       "nameEn": "Data Visualisation",
       "nameIt": "Visualizzazione dei Dati",
       "nameEs": "Visualización de datos",
+      "shortDesc": "Grafici avanzati Python (Matplotlib/Seaborn) e R (ggplot2), mappe geospaziali (QGIS), dashboard interattive (Plotly/Dash/Shiny) e grafi.",
       "ects": 6,
       "attending": true,
       "priority": "Idoneità (2 materie UniPa)",
@@ -340,7 +413,7 @@ window.UV_FALLBACK_DATA = {
       "colorSoft": "#FEF2EA",
       "colorBorder": "#F2B082",
       "campus": "Burjassot",
-      "campusFull": "Campus de Burjassot-Paterna — ETSE-UV (Escola Tècnica Superior d'Enginyeria)",
+      "campusFull": "Campus de Burjassot-Paterna — ETSE-UV",
       "address": "Av. de la Universitat, s/n, 46100 Burjassot (València)",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ETSE+Universitat+de+Valencia+Burjassot",
       "degree": "Grado en Ciencia de Datos (ETSE-UV)",
@@ -354,76 +427,130 @@ window.UV_FALLBACK_DATA = {
       "subgroupLabels": {
         "A-T": "Teoria (Aula)",
         "A-P": "Pratica in Aula",
-        "A-L1": "Laboratorio (INGLESE)"
+        "A-L1": "Lab INGLESE (Continua + Mini-progetti)"
       },
+      "continuousEvalSubgroups": [
+        "A-L1",
+        "A-P"
+      ],
+      "continuousEvalNote": "I 7 lab A-L1 (in INGLESE!) + mini-progetti geospaziali/dashboard (20%) + pre-lab (5%) + esercizi (15%) = 40% NON recuperabile!",
       "examSubgroup": "A-T",
-      "unipaMatch": "21916 + 21917 (3+3 CFU, solo idoneità senza media voto!)",
+      "unipaMatch": "21916 Lab. Data Visualization + 21917 Lab. Comunicazione Tecnico Scientifica (3+3 CFU, solo idoneità!)",
+      "unipaSchede": [
+        {
+          "code": "21916",
+          "title": "Laboratorio di Data Visualization",
+          "cfu": 3,
+          "prof": "Prof.ssa Mariangela Sciandra (UniPa)",
+          "pageUrl": "https://www.unipa.it/dipartimenti/seas/cds/statisticaperlanalisideidati2131/?template=responsive&pagina=insegnamento&idInsegnamento=186335&idDocente=161611&idCattedra=182541",
+          "pdfUrl": "https://offertaformativa.unipa.it/offweb/schedaTrasparenza?lingua=ITA&oidCurrInsegnamento=186335",
+          "summary": "Esplorazione e rappresentazione grafica dei dati con R (ggplot2) e Tableau Public, rilevazione distorsioni grafiche. Valutazione: Idoneità (senza voto in 30esimi)."
+        },
+        {
+          "code": "21917",
+          "title": "Laboratorio di Comunicazione Tecnico Scientifica",
+          "cfu": 3,
+          "prof": "Prof. Giovanni Boscaino (UniPa)",
+          "pageUrl": "https://www.unipa.it/dipartimenti/seas/cds/statisticaperlanalisideidati2131/?template=responsive&pagina=insegnamento&idInsegnamento=186309&idDocente=161740&idCattedra=182517",
+          "pdfUrl": "https://offertaformativa.unipa.it/offweb/schedaTrasparenza?lingua=ITA&oidCurrInsegnamento=186309",
+          "summary": "Comunicazione scientifica scritta (report strutturati) e orale (presentazioni efficaci). Valutazione: Idoneità (senza voto in 30esimi)."
+        }
+      ],
       "software": [
         "Python (Pandas, Matplotlib, Seaborn, Plotly, Dash)",
         "R (ggplot2, Shiny)",
-        "QGIS (mappe e dati spaziali)"
+        "QGIS"
       ],
       "syllabus": [
-        "Introduzione alla visualizzazione: percezione del colore, simbologia, estetica e open data",
-        "Tipi di grafici multivariati, dati testuali, serie storiche e dati spaziali",
-        "Grafici avanzati in Python (Matplotlib, Seaborn) e in R (ggplot2)",
-        "Dati geospaziali: proiezioni cartografiche, QGIS, buffer/overlay/interpolazione, mappe tematiche in Python e R",
-        "Visualizzazione interattiva e dashboard: Plotly, Dash (Python) e Shiny (R)",
-        "Visualizzazione di grafi e reti (teoria dei grafi, cammino minimo / Dijkstra) in Python e R",
-        "7 Laboratori pratici guidati (Pandas, Matplotlib/Seaborn, ggplot2, GIS/QGIS, Spaziale Python/R, Dash, Shiny)"
+        "Percezione del colore, simbologia, estetica della visualizzazione e open data",
+        "Grafici multivariati, dati testuali, serie storiche e dati spaziali",
+        "Grafici avanzati in Python (Matplotlib, Seaborn) e R (ggplot2)",
+        "Dati geospaziali: proiezioni, QGIS, buffer/overlay/interpolazione, mappe in Python e R",
+        "Dashboard interattive: Plotly, Dash (Python) e Shiny (R)",
+        "Visualizzazione grafi e reti (cammino minimo / Dijkstra) in Python e R",
+        "7 Laboratori pratici guidati in INGLESE (Pandas, Matplotlib/Seaborn, ggplot2, QGIS, Spaziale, Dash, Shiny)"
       ],
       "evaluation": {
-        "summary": "60% Prove oggettive SE1 (min. 4/10) + 25% Mini-progetti/prelab SE2 + 15% Continua SE3",
+        "summary": "60% Prove SE1 (min. 4/10) + 25% Mini-progetti/prelab SE2 + 15% Continua SE3",
         "items": [
           {
             "weight": "50%",
             "label": "Test individuali di teoria (SE1-1)",
-            "detail": "Minimo 4/10 richiesto per fare media."
+            "detail": "Minimo 4/10 richiesto."
           },
           {
             "weight": "10%",
-            "label": "Test & consegne di laboratorio (SE1-2)",
+            "label": "Test & consegne lab (SE1-2)",
             "detail": "Minimo 4/10 richiesto."
           },
           {
             "weight": "20%",
             "label": "Mini-progetti (SE2-1)",
-            "detail": "1–2 mini-progetti su dati geospaziali e dashboard con dati reali. NON recuperabile (0 se non consegnato)."
+            "detail": "1–2 mini-progetti geospaziali/dashboard. NON recuperabile (0 se mancante)."
           },
           {
             "weight": "5%",
             "label": "Test pre-laboratorio (SE2-2)",
-            "detail": "Brevi quiz prima del lab. NON recuperabile."
+            "detail": "Quiz pre-lab. NON recuperabile."
           },
           {
             "weight": "15%",
             "label": "Valutazione continua (SE3)",
-            "detail": "1% frequenza + 14% esercizi/problemi proposti. NON recuperabile."
+            "detail": "1% frequenza + 14% esercizi proposti. NON recuperabile."
           }
         ],
         "warnings": [
-          "Per passare basta arrivare al 5/10 complessivo (con almeno 4/10 in SE1-1 e SE1-2): a Palermo ti convalida 2 idoneità senza incidere sulla media!",
-          "Attenzione: SE2 (25%, inclusi i mini-progetti!) e SE3 (15%) NON sono recuperabili in 2ª convocatòria — conviene consegnare sempre i mini-progetti per blindare il 5!",
-          "Il laboratorio A-L1 del venerdì pomeriggio (17:30–20:30) è interamente in INGLESE con la coordinatrice Prof.ssa Cristina Portalés Ricart!"
+          "A Palermo ti convalida 2 idoneità senza incidere sulla media: ti basta raggiungere il 5/10 complessivo (min. 4/10 in SE1)!",
+          "Consegna sempre i mini-progetti (20% NON recuperabile) per blindare il 5 senza stress.",
+          "Il tuo laboratorio A-L1 del venerdì (17:30–20:30) è interamente in INGLESE con la Prof.ssa Cristina Portalés Ricart!"
         ]
       },
       "tips": [
-        "Il tuo lab A-L1 è in INGLESE (7 venerdì pomeriggio 17:30–20:30, AULA AE 2.1.2) — super tranquillo come orario dopo la mattina!",
-        "ATTENZIONE GIOVEDÌ: la teoria (A-T / A-P) inizia alle 15:00 a Burjassot, solo 30 minuti dopo la fine di Sampling and Surveys (14:30 a Tarongers). Avvisa fin dalla prima lezione la Prof.ssa Portalés / Prof. Mateo che arrivi con il Tram L4 da Tarongers e potresti entrare con 10–15 min di ritardo!",
-        "Già conosci benissimo R e ggplot2: sfrutta i laboratori e i mini-progetti per assicurarti il passaggio senza stress sull'esame finale."
+        "Avvisa fin dalla prima lezione Prof.ssa Portalés / Prof. Mateo del cambio campus stretto del giovedì (14:30 Tarongers → 15:00 Burjassot).",
+        "I 7 laboratori A-L1 in inglese (venerdì 17:30–20:30) non si sovrappongono mai con Databases!"
       ],
       "classTime": {
         "startDate": "2027-02-01",
         "endDate": "2027-05-21"
       },
       "professors": [
-        "Fernando Mateo Jimenez",
-        "Cristina Portales Ricart"
+        "Fernando Mateo Jiménez",
+        "Cristina Portalés Ricart"
+      ],
+      "professorContacts": [
+        {
+          "name": "Fernando Mateo Jiménez",
+          "email": "fernando.mateo@uv.es",
+          "phone": "+34 96 354 34 22",
+          "office": "Despatx 3.2.14 (Piano 2) — ETSE-UV (Burjassot)",
+          "department": "Departament d'Enginyeria Electrònica",
+          "tutoring": "Lunedì 09:00–12:00 (+ tutorías elettroniche via Aula Virtual / email)",
+          "directoryUrl": "https://www.uv.es/uvweb/universidad/es/directorio-1285845048380.html",
+          "subgroups": [
+            "A-T",
+            "A-P"
+          ]
+        },
+        {
+          "name": "Cristina Portalés Ricart",
+          "email": "cristina.portales@uv.es",
+          "phone": "+34 96 354 35 57",
+          "office": "IRTIC / ETSE-UV — Campus de Burjassot",
+          "department": "Departament d'Informàtica (IRTIC)",
+          "tutoring": "Orari pubblicati su Aula Virtual a inizio semestre · appuntamento rapido via email",
+          "directoryUrl": "https://www.uv.es/uvweb/universidad/es/directorio-1285845048380.html",
+          "subgroups": [
+            "A-T",
+            "A-P",
+            "A-L1"
+          ]
+        }
       ],
       "subgroupDetails": [
         {
           "subgroup": "A-T",
           "label": "Teoria (Aula)",
+          "isContinuousEval": false,
           "langCode": "ES",
           "lang": "Spagnolo",
           "rooms": [
@@ -435,14 +562,15 @@ window.UV_FALLBACK_DATA = {
             "Lunedì 17:30–20:00"
           ],
           "professors": [
-            "Fernando Mateo Jimenez",
-            "Cristina Portales Ricart"
+            "Fernando Mateo Jiménez",
+            "Cristina Portalés Ricart"
           ],
           "sessionCount": 17
         },
         {
           "subgroup": "A-P",
           "label": "Pratica in Aula",
+          "isContinuousEval": true,
           "langCode": "ES",
           "lang": "Spagnolo",
           "rooms": [
@@ -453,14 +581,15 @@ window.UV_FALLBACK_DATA = {
             "Lunedì 17:30–19:30"
           ],
           "professors": [
-            "Cristina Portales Ricart",
-            "Fernando Mateo Jimenez"
+            "Cristina Portalés Ricart",
+            "Fernando Mateo Jiménez"
           ],
           "sessionCount": 2
         },
         {
           "subgroup": "A-L1",
-          "label": "Laboratorio (INGLESE)",
+          "label": "Lab INGLESE (Continua + Mini-progetti)",
+          "isContinuousEval": true,
           "langCode": "EN",
           "lang": "Inglese",
           "rooms": [
@@ -470,7 +599,7 @@ window.UV_FALLBACK_DATA = {
             "Venerdì 17:30–20:30"
           ],
           "professors": [
-            "Cristina Portales Ricart"
+            "Cristina Portalés Ricart"
           ],
           "sessionCount": 7
         }
@@ -488,7 +617,7 @@ window.UV_FALLBACK_DATA = {
           "start": "15:00",
           "end": "",
           "campus": "Burjassot",
-          "location": "Campus de Burjassot-Paterna — ETSE-UV (Escola Tècnica Superior d'Enginyeria)",
+          "location": "Campus de Burjassot-Paterna — ETSE-UV",
           "attending": true
         },
         {
@@ -502,7 +631,7 @@ window.UV_FALLBACK_DATA = {
           "start": "15:00",
           "end": "",
           "campus": "Burjassot",
-          "location": "Campus de Burjassot-Paterna — ETSE-UV (Escola Tècnica Superior d'Enginyeria)",
+          "location": "Campus de Burjassot-Paterna — ETSE-UV",
           "attending": true
         }
       ]
@@ -512,9 +641,10 @@ window.UV_FALLBACK_DATA = {
       "nameEn": "Digital Business Creation",
       "nameIt": "Creazione di Imprese Digitali",
       "nameEs": "Creación de Empresas Digitales",
+      "shortDesc": "NON FREQUENTATA — Tenuta in matricola unicamente per rispettare la quota 50% Facultat d'Economia nel Learning Agreement.",
       "ects": 6,
       "attending": false,
-      "priority": "NON FREQUENTATA — Solo per LA",
+      "priority": "NON FREQUENTATA — Solo LA",
       "priorityRank": 4,
       "color": "#64748B",
       "colorSoft": "#F1F5F9",
@@ -531,52 +661,78 @@ window.UV_FALLBACK_DATA = {
         "BI-T"
       ],
       "subgroupLabels": {
-        "BI-I": "Pratica Informatica",
-        "BI-T": "Teoria (Aula)"
+        "BI-I": "Pratica Informatica (Solo LA)",
+        "BI-T": "Teoria (Solo LA)"
       },
+      "continuousEvalSubgroups": [],
+      "continuousEvalNote": "Non frequentata — inserita solo per approvazione Learning Agreement.",
       "examSubgroup": "BI-T",
-      "unipaMatch": "Nessun obbligo di sostenimento — inserita per rispettare la quota 50% Facultat d'Economia nel Learning Agreement",
+      "unipaMatch": "Nessun obbligo di sostenimento (slot 12339 a scelta libera — copribile con Summer School o a Palermo)",
+      "unipaSchede": [
+        {
+          "code": "12339",
+          "title": "Gruppo Attività a Scelta dello Studente II (TAF D)",
+          "cfu": 6,
+          "prof": "Slot libero TAF D (UniPa)",
+          "pageUrl": "https://www.unipa.it/dipartimenti/seas/cds/statisticaperlanalisideidati2131/altre-attivit/",
+          "pdfUrl": "https://offertaformativa.unipa.it/offweb/reports?report=manifesto.pdf&oidCurriculum=23048&lingua=ITA",
+          "summary": "Contenitore a scelta libera (6 CFU). Puoi non sostenere 36510 a València e coprire i 6 CFU a scelta con la Summer School o a Palermo."
+        }
+      ],
       "software": [
         "Business Model Canvas",
-        "Piattaforma Innogene",
-        "Strumenti AI / Pitching"
+        "Innogene"
       ],
       "syllabus": [
         "Imprenditorialità, startup e digitalizzazione aziendale",
-        "Design Thinking, Business Model Canvas, Lean Startup e piattaforma Innogene",
-        "Business plan per progetti digitali: mercato, operations, piano economico-finanziario e pitching",
-        "Finanziamento startup, incubatori, acceleratori ed ecosistema imprenditoriale"
+        "Design Thinking, Business Model Canvas e Lean Startup",
+        "Business plan per progetti digitali e pitching",
+        "Finanziamento startup, incubatori ed ecosistema imprenditoriale"
       ],
       "evaluation": {
-        "summary": "NON FREQUENTATA (solo per LA) — Progetto di gruppo + incarichi individuali + visite obbligatorie",
+        "summary": "NON FREQUENTATA (solo per LA) — Progetto di gruppo + visite obbligatorie",
         "items": [
           {
             "weight": "100%",
-            "label": "Valutazione continua + Business Plan di gruppo (3–4 studenti)",
-            "detail": "Presentazioni intermedie, prototipo, presentazione finale e visite/seminari con frequenza obbligatoria."
+            "label": "Business Plan di gruppo + attività/visite obbligatorie",
+            "detail": "Nascosta di default in tutta l'app."
           }
         ],
         "warnings": [
-          "Hai scelto di NON frequentare e NON sostenere questa materia: è nascosta di default dal calendario e dall'export .ics.",
-          "Puoi riattivarla temporaneamente con lo switch in alto solo se ti serve consultare orari/esami o verificare il Learning Agreement.",
-          "Nota burocratica: ricordati solo che sul Transcript of Records finale apparirà come 'No presentado' / non sostenuta (normale se non ti serve per il riconoscimento a Palermo, verifica solo i requisiti minimi di CFU della borsa Erasmus UniPa — di solito bastano 12–18 CFU superati con le altre 3 materie!)."
+          "Esclusa di default da Home, Orari, Esami e .ics.",
+          "Puoi riattivarla temporaneamente da Impostazioni (⚙) se ti serve consultarla."
         ]
       },
       "tips": [
-        "Tenuta in matricola unicamente per soddisfare il vincolo del 50% di crediti presso la Facultat d'Economia (12 ECTS su 24 totali).",
-        "Non preoccuparti delle sue lezioni del lunedì mattina (10:30–14:30): con lo switch spento non sporcano il tuo planner!"
+        "Resta in matricola solo per mantenere il 50% di crediti in Facultat d'Economia (12/24 ECTS)."
       ],
       "classTime": {
         "startDate": "2027-02-01",
         "endDate": "2027-05-21"
       },
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
+      ],
+      "professorContacts": [
+        {
+          "name": "Isidre March Chordà",
+          "email": "isidre.march@uv.es",
+          "phone": "+34 963 828 769",
+          "office": "Despatx 1C06 (Piano 1) — Facultat d'Economia (Tarongers)",
+          "department": "Direcció d'Empreses 'Juan José Renau Piqueras'",
+          "tutoring": "Lunedì 09:00–10:30 (+ tutorías elettroniche)",
+          "directoryUrl": "https://www.uv.es/uvweb/universidad/es/directorio-1285845048380.html",
+          "subgroups": [
+            "BI-I",
+            "BI-T"
+          ]
+        }
       ],
       "subgroupDetails": [
         {
           "subgroup": "BI-I",
-          "label": "Pratica Informatica",
+          "label": "Pratica Informatica (Solo LA)",
+          "isContinuousEval": false,
           "langCode": "ES",
           "lang": "Spagnolo",
           "rooms": [
@@ -586,13 +742,14 @@ window.UV_FALLBACK_DATA = {
             "Lunedì 10:30–12:30"
           ],
           "professors": [
-            "Isidre March Chorda"
+            "Isidre March Chordà"
           ],
           "sessionCount": 13
         },
         {
           "subgroup": "BI-T",
-          "label": "Teoria (Aula)",
+          "label": "Teoria (Solo LA)",
+          "isContinuousEval": false,
           "langCode": "ES",
           "lang": "Spagnolo",
           "rooms": [
@@ -602,7 +759,7 @@ window.UV_FALLBACK_DATA = {
             "Lunedì 12:30–14:30"
           ],
           "professors": [
-            "Isidre March Chorda"
+            "Isidre March Chordà"
           ],
           "sessionCount": 13
         }
@@ -640,13 +797,113 @@ window.UV_FALLBACK_DATA = {
       ]
     }
   ],
+  "rooms": [
+    {
+      "room": "AULA S207 AULARI SUD",
+      "shortRoom": "Aula S207",
+      "building": "Aulari Sud — Campus dels Tarongers",
+      "floor": "2° Piano (Ala Sud)",
+      "campus": "Tarongers",
+      "address": "Av. dels Tarongers, s/n, 46022 València",
+      "lat": 39.4776,
+      "lng": -0.3435,
+      "transit": "Tram Linea 4 → fermata Tarongers – Ernest Lluch (2 min a piedi) · Bus EMT 9, 18, 29, 40, 71.",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Aulari+Sud+Campus+dels+Tarongers+Universitat+de+Valencia",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=Aulari+Sud+Universitat+de+Valencia&travelmode=transit",
+      "courses": [
+        "36517",
+        "36510"
+      ]
+    },
+    {
+      "room": "AULA INFORMÀTICA S102 (DUAL) AULARI SUD",
+      "shortRoom": "Aula Informatica S102",
+      "building": "Aulari Sud — Campus dels Tarongers",
+      "floor": "1° Piano (Laboratorio Informatico)",
+      "campus": "Tarongers",
+      "address": "Av. dels Tarongers, s/n, 46022 València",
+      "lat": 39.4776,
+      "lng": -0.3435,
+      "transit": "Tram Linea 4 → fermata Tarongers – Ernest Lluch (2 min a piedi).",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Aulari+Sud+Campus+dels+Tarongers+Universitat+de+Valencia",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=Aulari+Sud+Universitat+de+Valencia&travelmode=transit",
+      "courses": [
+        "36517"
+      ]
+    },
+    {
+      "room": "AULA AE 4.3 E.T.S. D'ENGINYERIA",
+      "shortRoom": "Aula AE 4.3",
+      "building": "ETSE-UV — Blocco 4 (Aule)",
+      "floor": "Blocco 4 · ETSE Burjassot",
+      "campus": "Burjassot",
+      "address": "Av. de la Universitat, s/n, 46100 Burjassot",
+      "lat": 39.5127,
+      "lng": -0.4243,
+      "transit": "Tram Linea 4 → fermata Vicent Andrés Estellés (5 min a piedi) oppure TVV · Bus EMT 63.",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ETSE+Universitat+de+Valencia+Burjassot",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=ETSE+Universitat+de+Valencia+Burjassot&travelmode=transit",
+      "courses": [
+        "36412"
+      ]
+    },
+    {
+      "room": "LABORATORI LE 2.0.1 E.T.S. D'ENGINYERIA",
+      "shortRoom": "Laboratorio LE 2.0.1",
+      "building": "ETSE-UV — Blocco 2 (Laboratori Informatica)",
+      "floor": "Piano Terra (2.0.1) · ETSE Burjassot",
+      "campus": "Burjassot",
+      "address": "Av. de la Universitat, s/n, 46100 Burjassot",
+      "lat": 39.5127,
+      "lng": -0.4243,
+      "transit": "Tram Linea 4 → Vicent Andrés Estellés (5 min a piedi) · Bus EMT 63.",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ETSE+Universitat+de+Valencia+Burjassot",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=ETSE+Universitat+de+Valencia+Burjassot&travelmode=transit",
+      "courses": [
+        "36412"
+      ]
+    },
+    {
+      "room": "AULA AE 2.3 E.T.S. D'ENGINYERIA",
+      "shortRoom": "Aula AE 2.3",
+      "building": "ETSE-UV — Blocco 2 (Aule)",
+      "floor": "Blocco 2 · ETSE Burjassot",
+      "campus": "Burjassot",
+      "address": "Av. de la Universitat, s/n, 46100 Burjassot",
+      "lat": 39.5127,
+      "lng": -0.4243,
+      "transit": "Tram Linea 4 da Tarongers (~30–35 min) → scendi a Vicent Andrés Estellés o TVV.",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ETSE+Universitat+de+Valencia+Burjassot",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=ETSE+Universitat+de+Valencia+Burjassot&travelmode=transit",
+      "courses": [
+        "36425"
+      ]
+    },
+    {
+      "room": "AULA AE 2.1.2 E.T.S. D'ENGINYERIA",
+      "shortRoom": "Aula AE 2.1.2 (Lab EN)",
+      "building": "ETSE-UV — Blocco 2 (Piano 1)",
+      "floor": "1° Piano (2.1.2) · ETSE Burjassot",
+      "campus": "Burjassot",
+      "address": "Av. de la Universitat, s/n, 46100 Burjassot",
+      "lat": 39.5127,
+      "lng": -0.4243,
+      "transit": "Tram Linea 4 → Vicent Andrés Estellés (5 min a piedi) · Bus EMT 63.",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ETSE+Universitat+de+Valencia+Burjassot",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=ETSE+Universitat+de+Valencia+Burjassot&travelmode=transit",
+      "courses": [
+        "36425"
+      ]
+    }
+  ],
   "sessions": [
     {
       "id": "cls-36510-BI-I-2027-02-01-1030",
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-I",
-      "subgroupLabel": "Pratica Informatica",
+      "subgroupLabel": "Pratica Informatica (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-02-01",
       "weekday": 0,
       "start": "10:30",
@@ -656,7 +913,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -665,7 +922,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-T",
-      "subgroupLabel": "Teoria (Aula)",
+      "subgroupLabel": "Teoria (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-02-01",
       "weekday": 0,
       "start": "12:30",
@@ -675,7 +933,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -685,6 +943,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36425",
       "subgroup": "A-P",
       "subgroupLabel": "Pratica in Aula",
+      "isContinuousEval": true,
       "date": "2027-02-01",
       "weekday": 0,
       "start": "17:30",
@@ -694,8 +953,8 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Cristina Portales Ricart",
-        "Fernando Mateo Jimenez"
+        "Cristina Portalés Ricart",
+        "Fernando Mateo Jiménez"
       ],
       "attending": true
     },
@@ -704,7 +963,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36412",
       "subgroup": "A-P",
-      "subgroupLabel": "Pratica in Aula",
+      "subgroupLabel": "Pratica in Aula (Continua 20%)",
+      "isContinuousEval": true,
       "date": "2027-02-03",
       "weekday": 2,
       "start": "09:00",
@@ -724,6 +984,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36517",
       "subgroup": "BI-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-02-04",
       "weekday": 3,
       "start": "12:30",
@@ -733,7 +994,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -743,6 +1004,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36425",
       "subgroup": "A-P",
       "subgroupLabel": "Pratica in Aula",
+      "isContinuousEval": true,
       "date": "2027-02-04",
       "weekday": 3,
       "start": "15:00",
@@ -752,8 +1014,8 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Cristina Portales Ricart",
-        "Fernando Mateo Jimenez"
+        "Cristina Portalés Ricart",
+        "Fernando Mateo Jiménez"
       ],
       "attending": true
     },
@@ -762,7 +1024,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36517",
       "subgroup": "BI-I1",
-      "subgroupLabel": "Pratica Informatica (R)",
+      "subgroupLabel": "Pratica R (Valutazione Continua 40%)",
+      "isContinuousEval": true,
       "date": "2027-02-05",
       "weekday": 4,
       "start": "08:30",
@@ -772,7 +1035,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -781,7 +1044,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36412",
       "subgroup": "A-P",
-      "subgroupLabel": "Pratica in Aula",
+      "subgroupLabel": "Pratica in Aula (Continua 20%)",
+      "isContinuousEval": true,
       "date": "2027-02-05",
       "weekday": 4,
       "start": "11:30",
@@ -800,7 +1064,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-I",
-      "subgroupLabel": "Pratica Informatica",
+      "subgroupLabel": "Pratica Informatica (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-02-08",
       "weekday": 0,
       "start": "10:30",
@@ -810,7 +1075,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -819,7 +1084,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-T",
-      "subgroupLabel": "Teoria (Aula)",
+      "subgroupLabel": "Teoria (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-02-08",
       "weekday": 0,
       "start": "12:30",
@@ -829,7 +1095,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -839,6 +1105,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36425",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-02-08",
       "weekday": 0,
       "start": "17:30",
@@ -848,8 +1115,8 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Fernando Mateo Jimenez",
-        "Cristina Portales Ricart"
+        "Fernando Mateo Jiménez",
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -858,7 +1125,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36412",
       "subgroup": "A-P",
-      "subgroupLabel": "Pratica in Aula",
+      "subgroupLabel": "Pratica in Aula (Continua 20%)",
+      "isContinuousEval": true,
       "date": "2027-02-10",
       "weekday": 2,
       "start": "09:00",
@@ -878,6 +1146,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36517",
       "subgroup": "BI-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-02-11",
       "weekday": 3,
       "start": "12:30",
@@ -887,7 +1156,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -897,6 +1166,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36425",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-02-11",
       "weekday": 3,
       "start": "15:00",
@@ -906,8 +1176,8 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Fernando Mateo Jimenez",
-        "Cristina Portales Ricart"
+        "Fernando Mateo Jiménez",
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -916,7 +1186,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36517",
       "subgroup": "BI-I1",
-      "subgroupLabel": "Pratica Informatica (R)",
+      "subgroupLabel": "Pratica R (Valutazione Continua 40%)",
+      "isContinuousEval": true,
       "date": "2027-02-12",
       "weekday": 4,
       "start": "08:30",
@@ -926,7 +1197,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -935,7 +1206,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36412",
       "subgroup": "A-P",
-      "subgroupLabel": "Pratica in Aula",
+      "subgroupLabel": "Pratica in Aula (Continua 20%)",
+      "isContinuousEval": true,
       "date": "2027-02-12",
       "weekday": 4,
       "start": "11:30",
@@ -954,7 +1226,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-I",
-      "subgroupLabel": "Pratica Informatica",
+      "subgroupLabel": "Pratica Informatica (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-02-15",
       "weekday": 0,
       "start": "10:30",
@@ -964,7 +1237,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -973,7 +1246,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-T",
-      "subgroupLabel": "Teoria (Aula)",
+      "subgroupLabel": "Teoria (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-02-15",
       "weekday": 0,
       "start": "12:30",
@@ -983,7 +1257,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -992,7 +1266,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36412",
       "subgroup": "A-P",
-      "subgroupLabel": "Pratica in Aula",
+      "subgroupLabel": "Pratica in Aula (Continua 20%)",
+      "isContinuousEval": true,
       "date": "2027-02-17",
       "weekday": 2,
       "start": "09:00",
@@ -1011,7 +1286,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36412",
       "subgroup": "A-L5",
-      "subgroupLabel": "Laboratorio Informatico",
+      "subgroupLabel": "Lab Informatico (Obbligatorio 30%)",
+      "isContinuousEval": true,
       "date": "2027-02-17",
       "weekday": 2,
       "start": "11:30",
@@ -1031,6 +1307,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36517",
       "subgroup": "BI-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-02-18",
       "weekday": 3,
       "start": "12:30",
@@ -1040,7 +1317,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -1050,6 +1327,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36425",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-02-18",
       "weekday": 3,
       "start": "15:00",
@@ -1059,8 +1337,8 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Fernando Mateo Jimenez",
-        "Cristina Portales Ricart"
+        "Fernando Mateo Jiménez",
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -1069,7 +1347,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36517",
       "subgroup": "BI-I1",
-      "subgroupLabel": "Pratica Informatica (R)",
+      "subgroupLabel": "Pratica R (Valutazione Continua 40%)",
+      "isContinuousEval": true,
       "date": "2027-02-19",
       "weekday": 4,
       "start": "08:30",
@@ -1079,7 +1358,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -1088,7 +1367,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36425",
       "subgroup": "A-L1",
-      "subgroupLabel": "Laboratorio (INGLESE)",
+      "subgroupLabel": "Lab INGLESE (Continua + Mini-progetti)",
+      "isContinuousEval": true,
       "date": "2027-02-19",
       "weekday": 4,
       "start": "17:30",
@@ -1098,7 +1378,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "EN",
       "lang": "Inglese",
       "professors": [
-        "Cristina Portales Ricart"
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -1107,7 +1387,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-I",
-      "subgroupLabel": "Pratica Informatica",
+      "subgroupLabel": "Pratica Informatica (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-02-22",
       "weekday": 0,
       "start": "10:30",
@@ -1117,7 +1398,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -1126,7 +1407,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-T",
-      "subgroupLabel": "Teoria (Aula)",
+      "subgroupLabel": "Teoria (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-02-22",
       "weekday": 0,
       "start": "12:30",
@@ -1136,7 +1418,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -1146,6 +1428,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36425",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-02-22",
       "weekday": 0,
       "start": "17:30",
@@ -1155,8 +1438,8 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Fernando Mateo Jimenez",
-        "Cristina Portales Ricart"
+        "Fernando Mateo Jiménez",
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -1166,6 +1449,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36412",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-02-24",
       "weekday": 2,
       "start": "09:00",
@@ -1185,6 +1469,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36517",
       "subgroup": "BI-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-02-25",
       "weekday": 3,
       "start": "12:30",
@@ -1194,7 +1479,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -1204,6 +1489,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36425",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-02-25",
       "weekday": 3,
       "start": "15:00",
@@ -1213,8 +1499,8 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Fernando Mateo Jimenez",
-        "Cristina Portales Ricart"
+        "Fernando Mateo Jiménez",
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -1223,7 +1509,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36517",
       "subgroup": "BI-I1",
-      "subgroupLabel": "Pratica Informatica (R)",
+      "subgroupLabel": "Pratica R (Valutazione Continua 40%)",
+      "isContinuousEval": true,
       "date": "2027-02-26",
       "weekday": 4,
       "start": "08:30",
@@ -1233,7 +1520,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -1243,6 +1530,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36412",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-02-26",
       "weekday": 4,
       "start": "11:30",
@@ -1261,7 +1549,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-I",
-      "subgroupLabel": "Pratica Informatica",
+      "subgroupLabel": "Pratica Informatica (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-03-01",
       "weekday": 0,
       "start": "10:30",
@@ -1271,7 +1560,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -1280,7 +1569,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-T",
-      "subgroupLabel": "Teoria (Aula)",
+      "subgroupLabel": "Teoria (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-03-01",
       "weekday": 0,
       "start": "12:30",
@@ -1290,7 +1580,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -1300,6 +1590,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36412",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-03-03",
       "weekday": 2,
       "start": "09:00",
@@ -1318,7 +1609,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36412",
       "subgroup": "A-L5",
-      "subgroupLabel": "Laboratorio Informatico",
+      "subgroupLabel": "Lab Informatico (Obbligatorio 30%)",
+      "isContinuousEval": true,
       "date": "2027-03-03",
       "weekday": 2,
       "start": "11:30",
@@ -1338,6 +1630,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36517",
       "subgroup": "BI-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-03-04",
       "weekday": 3,
       "start": "12:30",
@@ -1347,7 +1640,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -1357,6 +1650,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36425",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-03-04",
       "weekday": 3,
       "start": "15:00",
@@ -1366,8 +1660,8 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Fernando Mateo Jimenez",
-        "Cristina Portales Ricart"
+        "Fernando Mateo Jiménez",
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -1376,7 +1670,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36517",
       "subgroup": "BI-I1",
-      "subgroupLabel": "Pratica Informatica (R)",
+      "subgroupLabel": "Pratica R (Valutazione Continua 40%)",
+      "isContinuousEval": true,
       "date": "2027-03-05",
       "weekday": 4,
       "start": "08:30",
@@ -1386,7 +1681,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -1395,7 +1690,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36425",
       "subgroup": "A-L1",
-      "subgroupLabel": "Laboratorio (INGLESE)",
+      "subgroupLabel": "Lab INGLESE (Continua + Mini-progetti)",
+      "isContinuousEval": true,
       "date": "2027-03-05",
       "weekday": 4,
       "start": "17:30",
@@ -1405,7 +1701,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "EN",
       "lang": "Inglese",
       "professors": [
-        "Cristina Portales Ricart"
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -1414,7 +1710,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-I",
-      "subgroupLabel": "Pratica Informatica",
+      "subgroupLabel": "Pratica Informatica (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-03-08",
       "weekday": 0,
       "start": "10:30",
@@ -1424,7 +1721,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -1433,7 +1730,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-T",
-      "subgroupLabel": "Teoria (Aula)",
+      "subgroupLabel": "Teoria (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-03-08",
       "weekday": 0,
       "start": "12:30",
@@ -1443,7 +1741,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -1453,6 +1751,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36425",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-03-08",
       "weekday": 0,
       "start": "17:30",
@@ -1462,8 +1761,8 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Fernando Mateo Jimenez",
-        "Cristina Portales Ricart"
+        "Fernando Mateo Jiménez",
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -1473,6 +1772,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36412",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-03-10",
       "weekday": 2,
       "start": "09:00",
@@ -1492,6 +1792,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36517",
       "subgroup": "BI-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-03-11",
       "weekday": 3,
       "start": "12:30",
@@ -1501,7 +1802,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -1511,6 +1812,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36425",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-03-11",
       "weekday": 3,
       "start": "15:00",
@@ -1520,8 +1822,8 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Fernando Mateo Jimenez",
-        "Cristina Portales Ricart"
+        "Fernando Mateo Jiménez",
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -1530,7 +1832,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36517",
       "subgroup": "BI-I1",
-      "subgroupLabel": "Pratica Informatica (R)",
+      "subgroupLabel": "Pratica R (Valutazione Continua 40%)",
+      "isContinuousEval": true,
       "date": "2027-03-12",
       "weekday": 4,
       "start": "08:30",
@@ -1540,7 +1843,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -1550,6 +1853,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36412",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-03-12",
       "weekday": 4,
       "start": "11:30",
@@ -1568,7 +1872,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-I",
-      "subgroupLabel": "Pratica Informatica",
+      "subgroupLabel": "Pratica Informatica (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-03-22",
       "weekday": 0,
       "start": "10:30",
@@ -1578,7 +1883,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -1587,7 +1892,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-T",
-      "subgroupLabel": "Teoria (Aula)",
+      "subgroupLabel": "Teoria (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-03-22",
       "weekday": 0,
       "start": "12:30",
@@ -1597,7 +1903,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -1607,6 +1913,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36425",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-03-22",
       "weekday": 0,
       "start": "17:30",
@@ -1616,8 +1923,8 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Fernando Mateo Jimenez",
-        "Cristina Portales Ricart"
+        "Fernando Mateo Jiménez",
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -1627,6 +1934,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36412",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-03-24",
       "weekday": 2,
       "start": "09:00",
@@ -1646,6 +1954,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36517",
       "subgroup": "BI-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-03-25",
       "weekday": 3,
       "start": "12:30",
@@ -1655,7 +1964,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -1665,6 +1974,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36412",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-04-07",
       "weekday": 2,
       "start": "09:00",
@@ -1683,7 +1993,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36412",
       "subgroup": "A-L5",
-      "subgroupLabel": "Laboratorio Informatico",
+      "subgroupLabel": "Lab Informatico (Obbligatorio 30%)",
+      "isContinuousEval": true,
       "date": "2027-04-07",
       "weekday": 2,
       "start": "11:30",
@@ -1703,6 +2014,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36517",
       "subgroup": "BI-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-04-08",
       "weekday": 3,
       "start": "12:30",
@@ -1712,7 +2024,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -1722,6 +2034,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36425",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-04-08",
       "weekday": 3,
       "start": "15:00",
@@ -1731,8 +2044,8 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Fernando Mateo Jimenez",
-        "Cristina Portales Ricart"
+        "Fernando Mateo Jiménez",
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -1741,7 +2054,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36517",
       "subgroup": "BI-I1",
-      "subgroupLabel": "Pratica Informatica (R)",
+      "subgroupLabel": "Pratica R (Valutazione Continua 40%)",
+      "isContinuousEval": true,
       "date": "2027-04-09",
       "weekday": 4,
       "start": "08:30",
@@ -1751,7 +2065,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -1760,7 +2074,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36425",
       "subgroup": "A-L1",
-      "subgroupLabel": "Laboratorio (INGLESE)",
+      "subgroupLabel": "Lab INGLESE (Continua + Mini-progetti)",
+      "isContinuousEval": true,
       "date": "2027-04-09",
       "weekday": 4,
       "start": "17:30",
@@ -1770,7 +2085,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "EN",
       "lang": "Inglese",
       "professors": [
-        "Cristina Portales Ricart"
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -1779,7 +2094,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-I",
-      "subgroupLabel": "Pratica Informatica",
+      "subgroupLabel": "Pratica Informatica (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-04-12",
       "weekday": 0,
       "start": "10:30",
@@ -1789,7 +2105,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -1798,7 +2114,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-T",
-      "subgroupLabel": "Teoria (Aula)",
+      "subgroupLabel": "Teoria (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-04-12",
       "weekday": 0,
       "start": "12:30",
@@ -1808,7 +2125,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -1818,6 +2135,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36412",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-04-14",
       "weekday": 2,
       "start": "09:00",
@@ -1837,6 +2155,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36517",
       "subgroup": "BI-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-04-15",
       "weekday": 3,
       "start": "12:30",
@@ -1846,7 +2165,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -1856,6 +2175,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36425",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-04-15",
       "weekday": 3,
       "start": "15:00",
@@ -1865,8 +2185,8 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Fernando Mateo Jimenez",
-        "Cristina Portales Ricart"
+        "Fernando Mateo Jiménez",
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -1875,7 +2195,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36517",
       "subgroup": "BI-I1",
-      "subgroupLabel": "Pratica Informatica (R)",
+      "subgroupLabel": "Pratica R (Valutazione Continua 40%)",
+      "isContinuousEval": true,
       "date": "2027-04-16",
       "weekday": 4,
       "start": "08:30",
@@ -1885,7 +2206,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -1895,6 +2216,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36412",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-04-16",
       "weekday": 4,
       "start": "11:30",
@@ -1913,7 +2235,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-I",
-      "subgroupLabel": "Pratica Informatica",
+      "subgroupLabel": "Pratica Informatica (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-04-19",
       "weekday": 0,
       "start": "10:30",
@@ -1923,7 +2246,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -1932,7 +2255,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-T",
-      "subgroupLabel": "Teoria (Aula)",
+      "subgroupLabel": "Teoria (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-04-19",
       "weekday": 0,
       "start": "12:30",
@@ -1942,7 +2266,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -1952,6 +2276,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36412",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-04-21",
       "weekday": 2,
       "start": "09:00",
@@ -1970,7 +2295,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36412",
       "subgroup": "A-L5",
-      "subgroupLabel": "Laboratorio Informatico",
+      "subgroupLabel": "Lab Informatico (Obbligatorio 30%)",
+      "isContinuousEval": true,
       "date": "2027-04-21",
       "weekday": 2,
       "start": "11:30",
@@ -1990,6 +2316,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36517",
       "subgroup": "BI-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-04-22",
       "weekday": 3,
       "start": "12:30",
@@ -1999,7 +2326,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -2009,6 +2336,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36425",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-04-22",
       "weekday": 3,
       "start": "15:00",
@@ -2018,8 +2346,8 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Fernando Mateo Jimenez",
-        "Cristina Portales Ricart"
+        "Fernando Mateo Jiménez",
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -2028,7 +2356,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36517",
       "subgroup": "BI-I1",
-      "subgroupLabel": "Pratica Informatica (R)",
+      "subgroupLabel": "Pratica R (Valutazione Continua 40%)",
+      "isContinuousEval": true,
       "date": "2027-04-23",
       "weekday": 4,
       "start": "08:30",
@@ -2038,7 +2367,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -2047,7 +2376,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36425",
       "subgroup": "A-L1",
-      "subgroupLabel": "Laboratorio (INGLESE)",
+      "subgroupLabel": "Lab INGLESE (Continua + Mini-progetti)",
+      "isContinuousEval": true,
       "date": "2027-04-23",
       "weekday": 4,
       "start": "17:30",
@@ -2057,7 +2387,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "EN",
       "lang": "Inglese",
       "professors": [
-        "Cristina Portales Ricart"
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -2066,7 +2396,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-I",
-      "subgroupLabel": "Pratica Informatica",
+      "subgroupLabel": "Pratica Informatica (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-04-26",
       "weekday": 0,
       "start": "10:30",
@@ -2076,7 +2407,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -2085,7 +2416,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-T",
-      "subgroupLabel": "Teoria (Aula)",
+      "subgroupLabel": "Teoria (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-04-26",
       "weekday": 0,
       "start": "12:30",
@@ -2095,7 +2427,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -2105,6 +2437,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36412",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-04-28",
       "weekday": 2,
       "start": "09:00",
@@ -2123,7 +2456,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36412",
       "subgroup": "A-L5",
-      "subgroupLabel": "Laboratorio Informatico",
+      "subgroupLabel": "Lab Informatico (Obbligatorio 30%)",
+      "isContinuousEval": true,
       "date": "2027-04-28",
       "weekday": 2,
       "start": "11:30",
@@ -2143,6 +2477,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36517",
       "subgroup": "BI-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-04-29",
       "weekday": 3,
       "start": "12:30",
@@ -2152,7 +2487,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -2162,6 +2497,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36425",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-04-29",
       "weekday": 3,
       "start": "15:00",
@@ -2171,8 +2507,8 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Fernando Mateo Jimenez",
-        "Cristina Portales Ricart"
+        "Fernando Mateo Jiménez",
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -2181,7 +2517,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36517",
       "subgroup": "BI-I1",
-      "subgroupLabel": "Pratica Informatica (R)",
+      "subgroupLabel": "Pratica R (Valutazione Continua 40%)",
+      "isContinuousEval": true,
       "date": "2027-04-30",
       "weekday": 4,
       "start": "08:30",
@@ -2191,7 +2528,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -2200,7 +2537,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36425",
       "subgroup": "A-L1",
-      "subgroupLabel": "Laboratorio (INGLESE)",
+      "subgroupLabel": "Lab INGLESE (Continua + Mini-progetti)",
+      "isContinuousEval": true,
       "date": "2027-04-30",
       "weekday": 4,
       "start": "17:30",
@@ -2210,7 +2548,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "EN",
       "lang": "Inglese",
       "professors": [
-        "Cristina Portales Ricart"
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -2219,7 +2557,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-I",
-      "subgroupLabel": "Pratica Informatica",
+      "subgroupLabel": "Pratica Informatica (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-05-03",
       "weekday": 0,
       "start": "10:30",
@@ -2229,7 +2568,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -2238,7 +2577,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-T",
-      "subgroupLabel": "Teoria (Aula)",
+      "subgroupLabel": "Teoria (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-05-03",
       "weekday": 0,
       "start": "12:30",
@@ -2248,7 +2588,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -2258,6 +2598,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36425",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-05-03",
       "weekday": 0,
       "start": "17:30",
@@ -2267,8 +2608,8 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Fernando Mateo Jimenez",
-        "Cristina Portales Ricart"
+        "Fernando Mateo Jiménez",
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -2278,6 +2619,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36412",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-05-05",
       "weekday": 2,
       "start": "09:00",
@@ -2297,6 +2639,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36517",
       "subgroup": "BI-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-05-06",
       "weekday": 3,
       "start": "12:30",
@@ -2306,7 +2649,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -2316,6 +2659,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36425",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-05-06",
       "weekday": 3,
       "start": "15:00",
@@ -2325,8 +2669,8 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Fernando Mateo Jimenez",
-        "Cristina Portales Ricart"
+        "Fernando Mateo Jiménez",
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -2335,7 +2679,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36517",
       "subgroup": "BI-I1",
-      "subgroupLabel": "Pratica Informatica (R)",
+      "subgroupLabel": "Pratica R (Valutazione Continua 40%)",
+      "isContinuousEval": true,
       "date": "2027-05-07",
       "weekday": 4,
       "start": "08:30",
@@ -2345,7 +2690,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -2355,6 +2700,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36412",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-05-07",
       "weekday": 4,
       "start": "11:30",
@@ -2373,7 +2719,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-I",
-      "subgroupLabel": "Pratica Informatica",
+      "subgroupLabel": "Pratica Informatica (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-05-10",
       "weekday": 0,
       "start": "10:30",
@@ -2383,7 +2730,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -2392,7 +2739,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-T",
-      "subgroupLabel": "Teoria (Aula)",
+      "subgroupLabel": "Teoria (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-05-10",
       "weekday": 0,
       "start": "12:30",
@@ -2402,7 +2750,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -2412,6 +2760,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36412",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-05-12",
       "weekday": 2,
       "start": "09:00",
@@ -2430,7 +2779,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36412",
       "subgroup": "A-L5",
-      "subgroupLabel": "Laboratorio Informatico",
+      "subgroupLabel": "Lab Informatico (Obbligatorio 30%)",
+      "isContinuousEval": true,
       "date": "2027-05-12",
       "weekday": 2,
       "start": "11:30",
@@ -2450,6 +2800,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36517",
       "subgroup": "BI-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-05-13",
       "weekday": 3,
       "start": "12:30",
@@ -2459,7 +2810,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -2469,6 +2820,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36425",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-05-13",
       "weekday": 3,
       "start": "15:00",
@@ -2478,8 +2830,8 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Fernando Mateo Jimenez",
-        "Cristina Portales Ricart"
+        "Fernando Mateo Jiménez",
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -2488,7 +2840,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36517",
       "subgroup": "BI-I1",
-      "subgroupLabel": "Pratica Informatica (R)",
+      "subgroupLabel": "Pratica R (Valutazione Continua 40%)",
+      "isContinuousEval": true,
       "date": "2027-05-14",
       "weekday": 4,
       "start": "08:30",
@@ -2498,7 +2851,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -2507,7 +2860,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36425",
       "subgroup": "A-L1",
-      "subgroupLabel": "Laboratorio (INGLESE)",
+      "subgroupLabel": "Lab INGLESE (Continua + Mini-progetti)",
+      "isContinuousEval": true,
       "date": "2027-05-14",
       "weekday": 4,
       "start": "17:30",
@@ -2517,7 +2871,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "EN",
       "lang": "Inglese",
       "professors": [
-        "Cristina Portales Ricart"
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -2526,7 +2880,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-I",
-      "subgroupLabel": "Pratica Informatica",
+      "subgroupLabel": "Pratica Informatica (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-05-17",
       "weekday": 0,
       "start": "10:30",
@@ -2536,7 +2891,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -2545,7 +2900,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36510",
       "subgroup": "BI-T",
-      "subgroupLabel": "Teoria (Aula)",
+      "subgroupLabel": "Teoria (Solo LA)",
+      "isContinuousEval": false,
       "date": "2027-05-17",
       "weekday": 0,
       "start": "12:30",
@@ -2555,7 +2911,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Isidre March Chorda"
+        "Isidre March Chordà"
       ],
       "attending": false
     },
@@ -2564,7 +2920,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36412",
       "subgroup": "A-L5",
-      "subgroupLabel": "Laboratorio Informatico",
+      "subgroupLabel": "Lab Informatico (Obbligatorio 30%)",
+      "isContinuousEval": true,
       "date": "2027-05-19",
       "weekday": 2,
       "start": "11:30",
@@ -2584,6 +2941,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36517",
       "subgroup": "BI-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-05-20",
       "weekday": 3,
       "start": "12:30",
@@ -2593,7 +2951,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -2603,6 +2961,7 @@ window.UV_FALLBACK_DATA = {
       "courseCode": "36425",
       "subgroup": "A-T",
       "subgroupLabel": "Teoria (Aula)",
+      "isContinuousEval": false,
       "date": "2027-05-20",
       "weekday": 3,
       "start": "15:00",
@@ -2612,8 +2971,8 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Fernando Mateo Jimenez",
-        "Cristina Portales Ricart"
+        "Fernando Mateo Jiménez",
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     },
@@ -2622,7 +2981,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36517",
       "subgroup": "BI-I1",
-      "subgroupLabel": "Pratica Informatica (R)",
+      "subgroupLabel": "Pratica R (Valutazione Continua 40%)",
+      "isContinuousEval": true,
       "date": "2027-05-21",
       "weekday": 4,
       "start": "08:30",
@@ -2632,7 +2992,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "ES",
       "lang": "Spagnolo",
       "professors": [
-        "Joaquin Diaz Boils"
+        "Joaquín Díaz Boils"
       ],
       "attending": true
     },
@@ -2641,7 +3001,8 @@ window.UV_FALLBACK_DATA = {
       "type": "class",
       "courseCode": "36425",
       "subgroup": "A-L1",
-      "subgroupLabel": "Laboratorio (INGLESE)",
+      "subgroupLabel": "Lab INGLESE (Continua + Mini-progetti)",
+      "isContinuousEval": true,
       "date": "2027-05-21",
       "weekday": 4,
       "start": "17:30",
@@ -2651,7 +3012,7 @@ window.UV_FALLBACK_DATA = {
       "langCode": "EN",
       "lang": "Inglese",
       "professors": [
-        "Cristina Portales Ricart"
+        "Cristina Portalés Ricart"
       ],
       "attending": true
     }
@@ -2668,7 +3029,7 @@ window.UV_FALLBACK_DATA = {
       "start": "15:00",
       "end": "",
       "campus": "Burjassot",
-      "location": "Campus de Burjassot-Paterna — ETSE-UV (Escola Tècnica Superior d'Enginyeria)",
+      "location": "Campus de Burjassot-Paterna — ETSE-UV",
       "attending": true
     },
     {
@@ -2682,7 +3043,7 @@ window.UV_FALLBACK_DATA = {
       "start": "09:00",
       "end": "",
       "campus": "Burjassot",
-      "location": "Campus de Burjassot-Paterna — ETSE-UV (Escola Tècnica Superior d'Enginyeria)",
+      "location": "Campus de Burjassot-Paterna — ETSE-UV",
       "attending": true
     },
     {
@@ -2724,7 +3085,7 @@ window.UV_FALLBACK_DATA = {
       "start": "15:00",
       "end": "",
       "campus": "Burjassot",
-      "location": "Campus de Burjassot-Paterna — ETSE-UV (Escola Tècnica Superior d'Enginyeria)",
+      "location": "Campus de Burjassot-Paterna — ETSE-UV",
       "attending": true
     },
     {
@@ -2738,7 +3099,7 @@ window.UV_FALLBACK_DATA = {
       "start": "09:00",
       "end": "",
       "campus": "Burjassot",
-      "location": "Campus de Burjassot-Paterna — ETSE-UV (Escola Tècnica Superior d'Enginyeria)",
+      "location": "Campus de Burjassot-Paterna — ETSE-UV",
       "attending": true
     },
     {
@@ -2872,7 +3233,7 @@ window.UV_FALLBACK_DATA = {
       "title": "Welcome Session Facultat d'Economia",
       "category": "admin",
       "location": "Campus dels Tarongers — Facultat d'Economia",
-      "notes": "Sessione di benvenuto specifica della tua facoltà di accoglienza (BIA / Economia)."
+      "notes": "Sessione di benvenuto specifica della facoltà di accoglienza (BIA / Economia)."
     },
     {
       "date": "2027-02-01",
@@ -3202,5 +3563,6 @@ window.UV_FALLBACK_DATA = {
       "gapMinutes": 420,
       "severity": "ok"
     }
-  ]
+  ],
+  "sharedEvents": []
 };

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>València 2027 · Fabio</title>
-  <meta name="description" content="Orario lezioni, esami e guida materie Erasmus València 2026–27 con aggiornamento live da UV.es.">
+  <title>Erasmus València 2027 · Fabio</title>
+  <meta name="description" content="Prossima lezione, orario settimanale stampabile, esami, mappa UV, docenti, schede di trasparenza e calendario visite condiviso.">
   <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -19,34 +19,36 @@
 </head>
 <body>
 
-  <!-- Minimal Sticky Top Header -->
+  <!-- Top Header -->
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <div class="brand">
-        <h1 class="brand-title">València 2027</h1>
-        <span class="live-pill" id="livePill" title="Stato connessione Universitat de València">
-          <span id="statusDot" class="status-dot"></span>
-          <span id="statusShort">UV</span>
-        </span>
+      <div>
+        <div class="greeting-kicker">
+          <span>ERASMUS VALÈNCIA · UV</span>
+          <span class="live-dot-wrap" id="livePill">
+            <span id="statusDot" class="status-dot"></span>
+            <span id="statusShort">UV</span>
+          </span>
+        </div>
+        <h1 class="greeting-title" id="greetingTitle">Ciao Fabio</h1>
       </div>
 
-      <!-- Inline Navigation on Desktop -->
+      <!-- Desktop Inline Navigation -->
       <nav class="desktop-nav" aria-label="Navigazione principale">
-        <button class="nav-item active" data-tab="calendar" type="button">Calendario</button>
-        <button class="nav-item" data-tab="timeline" type="button">Lista</button>
-        <button class="nav-item" data-tab="guides" type="button">Materie</button>
-        <button class="nav-item" data-tab="logistics" type="button">Info</button>
+        <button class="nav-item active" data-tab="home" type="button">Home</button>
+        <button class="nav-item" data-tab="orari" type="button">Orari</button>
+        <button class="nav-item" data-tab="esplora" type="button">Esplora</button>
+        <button class="nav-item" data-tab="visite" type="button">Visite</button>
       </nav>
 
-      <!-- Minimal Action Buttons -->
       <div class="top-actions">
-        <button id="liveSyncBtn" class="icon-btn" type="button" aria-label="Aggiorna live da UV.es" title="Aggiorna LIVE da UV.es">
+        <button id="liveSyncBtn" class="icon-btn" type="button" aria-label="Aggiorna live da UV.es e GitHub" title="Aggiorna LIVE">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
             <polyline points="21 3 21 9 15 9"/>
           </svg>
         </button>
-        <button id="openSettingsBtn" class="icon-btn" type="button" aria-label="Impostazioni e azioni" title="Impostazioni e Export .ics">
+        <button id="openSettingsBtn" class="icon-btn" type="button" aria-label="Impostazioni" title="Impostazioni e .ics">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
             <line x1="4" y1="6" x2="20" y2="6"/>
             <line x1="4" y1="12" x2="20" y2="12"/>
@@ -61,102 +63,314 @@
   </header>
 
   <main class="wrap">
-    <!-- Single-line Calm Status Strip -->
-    <div id="summaryStrip" class="summary-strip" aria-label="Riepilogo rapido"></div>
-
-    <!-- Dismissible Sync / Export Toast -->
+    <!-- Toast / Incoming WhatsApp Event Proposal Banner -->
     <div id="syncToast" class="toast" role="status" aria-live="polite"></div>
 
-    <!-- TAB 1: Calendar (Dot-grid on phone + Agenda below; full grid on desktop) -->
-    <section id="panel-calendar" class="tab-panel active">
-      <div id="monthPills" class="h-scroll" role="tablist" aria-label="Mese"></div>
-      <div id="calFilterBar" class="h-scroll" aria-label="Filtra calendario"></div>
+    <!-- =================================================================
+         TAB 1: HOME (Prossima lezione + Barra giornata + 4 tasti rapidi)
+         ================================================================= -->
+    <section id="panel-home" class="tab-panel active">
+      <!-- Hero Next Lesson Card -->
+      <div id="heroNextLesson"></div>
 
-      <div class="cal-layout">
+      <!-- Full-day Completion Progress Bar with Campus Transit Times -->
+      <section class="card" aria-label="Barra completamento giornata">
+        <div class="card-head">
+          <h2 id="dayProgressHeading">Orario del giorno</h2>
+          <div class="day-mode-pills" id="dayPreviewPills">
+            <button class="mini-pill-btn active" data-daymode="auto" type="button">Prossima</button>
+            <button class="mini-pill-btn" data-daymode="thu" type="button">Gio tipo</button>
+            <button class="mini-pill-btn" data-daymode="fri" type="button">Ven tipo</button>
+          </div>
+        </div>
+        <div id="dayProgressBody"></div>
+      </section>
+
+      <!-- 4 Quick Action Tiles (Boscaino-style) -->
+      <div class="quick-grid" aria-label="Azioni rapide">
+        <button class="quick-tile" type="button" data-jump="esplora:docenti">
+          <span class="quick-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </span>
+          <span>Docenti</span>
+        </button>
+        <button class="quick-tile" type="button" data-jump="esplora:mappa">
+          <span class="quick-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </span>
+          <span>Mappa UV</span>
+        </button>
+        <button class="quick-tile" type="button" data-jump="esplora:esami">
+          <span class="quick-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="8" y1="13" x2="16" y2="13"/>
+              <line x1="8" y1="17" x2="13" y2="17"/>
+            </svg>
+          </span>
+          <span>Esami</span>
+        </button>
+        <button class="quick-tile" type="button" id="quickAddEventBtn">
+          <span class="quick-icon" style="background:var(--visit-soft);color:var(--visit)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <line x1="12" y1="8" x2="12" y2="16"/>
+              <line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+          </span>
+          <span>+ Visita</span>
+        </button>
+      </div>
+
+      <!-- Upcoming Shared Visits Preview -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Prossime visite &amp; eventi</h2>
+          <button class="btn btn-sm" type="button" data-tab="visite">Vedi tutte</button>
+        </div>
+        <div id="homeVisitsPreview"></div>
+      </section>
+
+      <!-- Install PWA Card -->
+      <button id="installAppBtn" class="install-card" type="button">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="install-badge">UV</div>
+          <div>
+            <div style="font-weight:700;font-size:0.9rem">Installa l'app sul telefono</div>
+            <div style="font-size:0.78rem;color:var(--text-muted)">Un'icona nella schermata Home, senza digitare l'indirizzo</div>
+          </div>
+        </div>
+        <span style="font-weight:700;color:var(--primary)">↓</span>
+      </button>
+
+      <!-- Useful UV Links -->
+      <h2 style="font-size:0.95rem;margin:6px 2px 8px">Link utili</h2>
+      <div class="link-list">
+        <a class="link-tile" href="https://aulavirtual.uv.es/" target="_blank" rel="noopener">
+          <div>
+            <div style="font-weight:700;font-size:0.9rem">Aula Virtual UV</div>
+            <div class="link-tile-sub">aulavirtual.uv.es — Materiali, consegne e avvisi</div>
+          </div>
+          <span>↗</span>
+        </a>
+        <a class="link-tile" href="https://www.uv.es/uvweb/economia/es/estudios-grado-/grado-/calendario-academico/calendario-facultad-economia-1285848529241.html" target="_blank" rel="noopener">
+          <div>
+            <div style="font-weight:700;font-size:0.9rem">Calendario Ufficiale UV 2026–27</div>
+            <div class="link-tile-sub">Facultat d'Economia — Date esami e festività</div>
+          </div>
+          <span>↗</span>
+        </a>
+        <a class="link-tile" href="https://www.uv.es/uvdisability" target="_blank" rel="noopener">
+          <div>
+            <div style="font-weight:700;font-size:0.9rem">UVdisability (Supporto DSA)</div>
+            <div class="link-tile-sub">updestudiantes@uv.es — Richiesta adattamenti ITA</div>
+          </div>
+          <span>↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TAB 2: ORARI (Griglia Settimanale Stampabile + Slider ↔ Mensile)
+         ================================================================= -->
+    <section id="panel-orari" class="tab-panel">
+      <div class="orari-toolbar">
+        <div class="segmented-2" role="tablist" aria-label="Vista orari">
+          <button class="seg-btn active" data-orari="weekly" type="button">Settimanale</button>
+          <button class="seg-btn" data-orari="monthly" type="button">Mensile</button>
+        </div>
+
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn btn-sm btn-primary" id="orariAddEventBtn" type="button">+ Evento</button>
+          <a class="btn btn-sm" href="https://www.uv.es/uvweb/economia/es/estudios-grado-/grado-/calendario-academico/calendario-facultad-economia-1285848529241.html" target="_blank" rel="noopener">Calendario UV ↗</a>
+          <button class="btn btn-sm" id="printTimetableBtn" type="button" title="Stampa o salva PDF">Stampa</button>
+        </div>
+      </div>
+
+      <!-- WEEKLY PRINTABLE GRID VIEW -->
+      <div id="orariWeeklyView">
+        <div class="week-slider-box">
+          <div class="week-nav-row">
+            <button class="icon-btn" id="prevWeekBtn" type="button" aria-label="Settimana precedente">‹</button>
+            <div class="week-label">
+              <div id="weekRangeTitle">Settimana 1</div>
+              <div class="week-sub" id="weekRangeSub">1 – 7 Febbraio 2027</div>
+            </div>
+            <button class="icon-btn" id="nextWeekBtn" type="button" aria-label="Settimana successiva">›</button>
+          </div>
+          <input id="weekSlider" class="week-range" type="range" min="0" max="21" value="0" aria-label="Scorri le settimane dell'Erasmus">
+          <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--text-soft);margin-top:2px">
+            <span>1 Feb (Inizio)</span>
+            <span>Fallas / Pasqua</span>
+            <span>Esami (Mag–Lug)</span>
+          </div>
+        </div>
+
+        <!-- Weekend shared events banner if present in selected week -->
+        <div id="weekWeekendBox"></div>
+
+        <!-- Printable Timetable Grid (Mon–Fri, 08:00–21:00) -->
+        <div class="timetable-shell">
+          <div id="weeklyTimetableGrid" class="timetable-inner"></div>
+        </div>
+      </div>
+
+      <!-- MONTHLY VIEW (1-click toggle) -->
+      <div id="orariMonthlyView" style="display:none">
+        <div id="monthPills" class="h-scroll"></div>
         <div class="cal-box">
           <div class="cal-weekdays" aria-hidden="true">
             <div>Lun</div><div>Mar</div><div>Mer</div><div>Gio</div><div>Ven</div><div>Sab</div><div>Dom</div>
           </div>
           <div id="calGrid" class="cal-grid"></div>
-          <div class="cal-legend" aria-hidden="true">
-            <span><i class="dot" style="background:var(--c-36517)"></i>Sampling</span>
-            <span><i class="dot" style="background:var(--c-36412)"></i>Databases</span>
-            <span><i class="dot" style="background:var(--c-36425)"></i>Data Vis</span>
-            <span><i class="dot" style="background:var(--exam);border-radius:2px;transform:rotate(45deg)"></i>Esame</span>
-            <span><i class="dot" style="background:#f59e0b"></i>Cambio 30m</span>
-          </div>
         </div>
-
-        <section id="dayDetailPanel" class="agenda-card" aria-label="Programma del giorno"></section>
+        <div id="monthDayAgenda" class="card"></div>
       </div>
     </section>
 
-    <!-- TAB 2: Lista (Settimana | Tutte le date | Solo Esami) -->
-    <section id="panel-timeline" class="tab-panel">
-      <div class="segmented" role="tablist" aria-label="Modalità lista">
-        <button class="seg-btn active" data-sub="week" type="button">Settimana</button>
-        <button class="seg-btn" data-sub="all" type="button">Tutte le date</button>
-        <button class="seg-btn" data-sub="exams" type="button">Esami</button>
+    <!-- =================================================================
+         TAB 3: ESPLORA (Mappa UV | Esami & Continua | Docenti | Schede | DSA)
+         ================================================================= -->
+    <section id="panel-esplora" class="tab-panel">
+      <div class="esplora-nav" role="tablist" aria-label="Sezioni Esplora">
+        <button class="pill active" data-esplora="mappa" type="button">Mappa UV</button>
+        <button class="pill" data-esplora="esami" type="button">Esami &amp; Pratiche</button>
+        <button class="pill" data-esplora="docenti" type="button">Docenti</button>
+        <button class="pill" data-esplora="schede" type="button">Schede Trasparenza</button>
+        <button class="pill" data-esplora="dsa" type="button">Dislessia &amp; Feste</button>
       </div>
-
-      <div id="subWeekView">
-        <div id="weeklyGrid" class="weekly-list"></div>
-      </div>
-
-      <div id="subTimelineView" style="display:none">
-        <input id="tlSearch" class="search-box" type="search" placeholder="Cerca aula, docente, inglese, R, maggio..." aria-label="Cerca nella lista">
-        <div id="tlFilterBar" class="h-scroll"></div>
-        <div id="timelineContainer"></div>
-      </div>
+      <div id="esploraContent"></div>
     </section>
 
-    <!-- TAB 3: Materie (Minimal collapsible guide cards) -->
-    <section id="panel-guides" class="tab-panel">
-      <div id="courseGuidesStack" class="course-list"></div>
-    </section>
-
-    <!-- TAB 4: Info (Esami, Tram Tarongers↔Burjassot, UVdisability, Festività) -->
-    <section id="panel-logistics" class="tab-panel">
-      <div class="info-stack">
-        <section class="card">
-          <h2>Appelli d'Esame 2027</h2>
-          <p class="card-lead">Date ufficiali sincronizzate live da UV.es (1ª e 2ª convocatòria).</p>
-          <div id="examsSummaryList"></div>
-        </section>
-
-        <div class="info-grid-2">
-          <section class="card">
-            <h2>Tarongers ↔ Burjassot</h2>
-            <p class="card-lead">Tram <strong>Linea 4</strong> (<em>Tarongers – Ernest Lluch</em> ↔ <em>Vicent Andrés Estellés</em>, ~30–35 min) oppure Bus <strong>EMT 63</strong>.</p>
-            <div class="notice-box tight">
-              <strong>Giovedì stretti (30 min · 14:30 → 15:00):</strong>
-              <span id="tightCountBadge"></span>
-              <div id="tightThursdaysList" class="ev-tags" style="margin-top:6px"></div>
-            </div>
-            <div class="link-row">
-              <a class="btn" href="https://www.google.com/maps/dir/Aulari+Sud+Universitat+de+Valencia/ETSE+Universitat+de+Valencia+Burjassot/" target="_blank" rel="noopener">Percorso Google Maps ↗</a>
-            </div>
-          </section>
-
-          <section class="card">
-            <h2>Dislessia — UVdisability</h2>
-            <p class="card-lead">
-              <a href="mailto:updestudiantes@uv.es">updestudiantes@uv.es</a> ·
-              <a href="https://www.uv.es/uvdisability" target="_blank" rel="noopener">uv.es/uvdisability ↗</a>
-            </p>
-            <ul id="dyslexiaChecklist" class="checklist"></ul>
-          </section>
+    <!-- =================================================================
+         TAB 4: VISITE (Eventi Condivisi per Amici, Fidanzata, Famiglia)
+         ================================================================= -->
+    <section id="panel-visite" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Visite &amp; Eventi Condivisi</h2>
+          <button class="btn btn-sm btn-primary" id="visiteAddBtn" type="button">+ Aggiungi</button>
         </div>
-
-        <section class="card">
-          <h2>Festività &amp; Scadenze UV</h2>
-          <div id="milestonesList"></div>
-        </section>
+        <p class="card-lead">
+          Qui amici, Silvia e famiglia possono vedere subito quando sei libero a València e aggiungere o proporre una visita visibile a <strong>tutti</strong> nell'orario!
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px">
+          <span class="tag tag-b">Martedì sempre libero</span>
+          <span class="tag tag-b">Lunedì quasi libero</span>
+          <span class="tag tag-visit">Fallas 15–20 Mar</span>
+          <span class="tag tag-visit">Pasqua 26 Mar–5 Apr</span>
+        </div>
       </div>
+
+      <div id="visiteFilterBar" class="h-scroll"></div>
+      <div id="visiteListContainer"></div>
     </section>
   </main>
 
-  <!-- Minimal Settings & Actions Bottom Sheet -->
+  <!-- =================================================================
+       MODAL 1: Aggiungi / Modifica Evento Condiviso
+       ================================================================= -->
+  <div id="eventModalBackdrop" class="sheet-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Aggiungi o modifica evento">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h2 id="eventModalTitle">Aggiungi visita o evento</h2>
+        <button id="closeEventModalBtn" class="icon-btn" type="button" aria-label="Chiudi">✕</button>
+      </div>
+
+      <form id="eventForm">
+        <input type="hidden" id="evEditLocalId" value="">
+        <div class="form-field">
+          <label for="evTitle">Titolo evento *</label>
+          <input id="evTitle" type="text" required placeholder="Es. Arriva Silvia! / Vengono Marco e Luca / Volo Palermo">
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="evCategory">Categoria</label>
+            <select id="evCategory">
+              <option value="fidanzata">Fidanzata (Silvia)</option>
+              <option value="amici">Amici</option>
+              <option value="famiglia">Famiglia</option>
+              <option value="viaggio">Viaggio mio</option>
+              <option value="altro">Altro</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="evWho">Chi lo aggiunge</label>
+            <input id="evWho" type="text" placeholder="Es. Fabio / Silvia / Mamma">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="evStartDate">Dal giorno *</label>
+            <input id="evStartDate" type="date" required value="2027-02-19">
+          </div>
+          <div class="form-field">
+            <label for="evEndDate">Al giorno</label>
+            <input id="evEndDate" type="date" value="2027-02-22">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="evStartTime">Ora inizio (opz.)</label>
+            <input id="evStartTime" type="time">
+          </div>
+          <div class="form-field">
+            <label for="evEndTime">Ora fine (opz.)</label>
+            <input id="evEndTime" type="time">
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="evLocation">Luogo / Volo (opz.)</label>
+          <input id="evLocation" type="text" placeholder="Es. Aeroporto VLC / Casa València">
+        </div>
+        <div class="form-field">
+          <label for="evNotes">Note</label>
+          <textarea id="evNotes" rows="2" placeholder="Dettagli volo, orario arrivo, programmi..."></textarea>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+          <button type="button" id="publishGithubBtn" class="btn btn-primary">
+            Pubblica per TUTTI nell'orario (via GitHub) ↗
+          </button>
+          <button type="button" id="shareWhatsappBtn" class="btn">
+            Invia a Fabio su WhatsApp (senza account GitHub) ↗
+          </button>
+          <button type="submit" id="saveLocalEventBtn" class="btn" style="background:var(--surface-muted)">
+            Salva subito su questo telefono
+          </button>
+        </div>
+        <p style="font-size:0.74rem;color:var(--text-soft);margin:8px 0 0">
+          Chi pubblica su GitHub (1 clic su "Create") rende l'evento visibile in tempo reale a tutti. Chi non ha GitHub può inviarlo via WhatsApp: Fabio riceve un link e lo approva in 1 tocco!
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL 2: Dettaglio Lezione / Evento (al tocco dalla griglia)
+       ================================================================= -->
+  <div id="detailModalBackdrop" class="sheet-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Dettaglio">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h2 id="detailModalTitle">Dettaglio</h2>
+        <button id="closeDetailModalBtn" class="icon-btn" type="button" aria-label="Chiudi">✕</button>
+      </div>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL 3: Impostazioni & Azioni
+       ================================================================= -->
   <div id="settingsBackdrop" class="sheet-backdrop" aria-hidden="true">
     <div class="sheet" role="dialog" aria-modal="true" aria-label="Impostazioni">
       <div class="sheet-handle" aria-hidden="true"></div>
@@ -167,8 +381,8 @@
 
       <div class="sheet-row">
         <div>
-          <div style="font-weight:700">Digital Business (36510)</div>
-          <div class="sheet-row-sub">Nascosta di default (non frequentata, solo per LA)</div>
+          <div style="font-weight:700">Mostra Digital Business (36510)</div>
+          <div style="font-size:0.78rem;color:var(--text-soft)">Nascosta di default (non frequentata, solo per LA)</div>
         </div>
         <label class="toggle">
           <input type="checkbox" id="toggle36510">
@@ -178,8 +392,8 @@
 
       <div class="sheet-row">
         <div>
-          <div style="font-weight:700">Alta Leggibilità</div>
-          <div class="sheet-row-sub">Testo più grande e maggiore spaziatura (DSA)</div>
+          <div style="font-weight:700">Alta Leggibilità (DSA)</div>
+          <div style="font-size:0.78rem;color:var(--text-soft)">Font più grande e spaziatura ampia</div>
         </div>
         <label class="toggle">
           <input type="checkbox" id="toggleDyslexia">
@@ -189,54 +403,53 @@
 
       <div class="sheet-row">
         <div>
-          <div style="font-weight:700">Dati Universitat de València</div>
-          <div id="statusFullText" class="sheet-row-sub">Caricamento...</div>
+          <div style="font-weight:700">Stato Sincronizzazione</div>
+          <div id="statusFullText" style="font-size:0.78rem;color:var(--text-soft)">Caricamento...</div>
         </div>
       </div>
 
-      <div class="sheet-actions">
-        <button id="sheetSyncBtn" class="btn btn-primary" type="button">↻ Sync LIVE UV</button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
+        <button id="sheetSyncBtn" class="btn btn-primary" type="button">↻ Sync LIVE</button>
         <button id="exportIcsBtn" class="btn" type="button">⬇ Esporta .ics</button>
       </div>
     </div>
   </div>
 
-  <!-- Fixed Bottom Tab Bar on Mobile -->
+  <!-- Fixed Bottom Mobile Tab Bar -->
   <nav class="bottom-nav" aria-label="Navigazione mobile">
-    <button class="bnav-btn active" data-tab="calendar" type="button">
+    <button class="bnav-btn active" data-tab="home" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5"/>
+        <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+      </svg>
+      <span>Home</span>
+    </button>
+    <button class="bnav-btn" data-tab="orari" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="4" width="18" height="18" rx="3"/>
         <line x1="16" y1="2" x2="16" y2="6"/>
         <line x1="8" y1="2" x2="8" y2="6"/>
         <line x1="3" y1="10" x2="21" y2="10"/>
       </svg>
-      <span>Calendario</span>
+      <span>Orari</span>
     </button>
-    <button class="bnav-btn" data-tab="timeline" type="button">
+    <button class="bnav-btn" data-tab="esplora" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="8" y1="6" x2="21" y2="6"/>
-        <line x1="8" y1="12" x2="21" y2="12"/>
-        <line x1="8" y1="18" x2="21" y2="18"/>
-        <circle cx="4" cy="6" r="1" fill="currentColor"/>
-        <circle cx="4" cy="12" r="1" fill="currentColor"/>
-        <circle cx="4" cy="18" r="1" fill="currentColor"/>
+        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
       </svg>
-      <span>Lista</span>
+      <span>Esplora</span>
     </button>
-    <button class="bnav-btn" data-tab="guides" type="button">
+    <button class="bnav-btn" data-tab="visite" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
       </svg>
-      <span>Materie</span>
-    </button>
-    <button class="bnav-btn" data-tab="logistics" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="9"/>
-        <line x1="12" y1="16" x2="12" y2="12"/>
-        <circle cx="12" cy="8" r="0.8" fill="currentColor"/>
-      </svg>
-      <span>Info</span>
+      <span>Visite</span>
     </button>
   </nav>
 
