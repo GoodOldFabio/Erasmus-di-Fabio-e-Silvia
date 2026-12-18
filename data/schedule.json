@@ -13,7 +13,7 @@
     "termStart": "2027-02-01",
     "classesEnd": "2027-05-21",
     "erasmusEnd": "2027-07-02",
-    "generatedAt": "2026-12-17T06:36:40+00:00",
+    "generatedAt": "2026-12-18T06:32:57+00:00",
     "source": "Universitat de València — Live Official Endpoints"
   },
   "courses": [
@@ -122,8 +122,8 @@
           "tutoring": "Martedì 09:00–12:00 (+ tutorías elettroniche via Aula Virtual / email)",
           "directoryUrl": "https://www.uv.es/uvweb/universidad/es/directorio-1285845048380.html",
           "subgroups": [
-            "BI-T",
-            "BI-I1"
+            "BI-I1",
+            "BI-T"
           ]
         }
       ],
@@ -303,8 +303,8 @@
           "tutoring": "Orari pubblicati su Aula Virtual a inizio semestre · sempre disponibile su appuntamento via email",
           "directoryUrl": "https://www.uv.es/uvweb/universidad/es/directorio-1285845048380.html",
           "subgroups": [
-            "A-T",
             "A-L5",
+            "A-T",
             "A-P"
           ]
         }
@@ -722,8 +722,8 @@
           "tutoring": "Lunedì 09:00–10:30 (+ tutorías elettroniche)",
           "directoryUrl": "https://www.uv.es/uvweb/universidad/es/directorio-1285845048380.html",
           "subgroups": [
-            "BI-T",
-            "BI-I"
+            "BI-I",
+            "BI-T"
           ]
         }
       ],
