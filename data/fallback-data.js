@@ -14,7 +14,7 @@ window.UV_FALLBACK_DATA = {
     "termStart": "2027-02-01",
     "classesEnd": "2027-05-21",
     "erasmusEnd": "2027-07-02",
-    "generatedAt": "2026-12-21T06:55:54+00:00",
+    "generatedAt": "2026-12-22T06:42:13+00:00",
     "source": "Universitat de València — Live Official Endpoints"
   },
   "courses": [
@@ -123,8 +123,8 @@ window.UV_FALLBACK_DATA = {
           "tutoring": "Martedì 09:00–12:00 (+ tutorías elettroniche via Aula Virtual / email)",
           "directoryUrl": "https://www.uv.es/uvweb/universidad/es/directorio-1285845048380.html",
           "subgroups": [
-            "BI-I1",
-            "BI-T"
+            "BI-T",
+            "BI-I1"
           ]
         }
       ],
@@ -304,9 +304,9 @@ window.UV_FALLBACK_DATA = {
           "tutoring": "Orari pubblicati su Aula Virtual a inizio semestre · sempre disponibile su appuntamento via email",
           "directoryUrl": "https://www.uv.es/uvweb/universidad/es/directorio-1285845048380.html",
           "subgroups": [
+            "A-T",
             "A-P",
-            "A-L5",
-            "A-T"
+            "A-L5"
           ]
         }
       ],
@@ -519,20 +519,6 @@ window.UV_FALLBACK_DATA = {
       ],
       "professorContacts": [
         {
-          "name": "Cristina Portalés Ricart",
-          "email": "cristina.portales@uv.es",
-          "phone": "+34 96 354 35 57",
-          "office": "IRTIC / ETSE-UV — Campus de Burjassot",
-          "department": "Departament d'Informàtica (IRTIC)",
-          "tutoring": "Orari pubblicati su Aula Virtual a inizio semestre · appuntamento rapido via email",
-          "directoryUrl": "https://www.uv.es/uvweb/universidad/es/directorio-1285845048380.html",
-          "subgroups": [
-            "A-L1",
-            "A-P",
-            "A-T"
-          ]
-        },
-        {
           "name": "Fernando Mateo Jiménez",
           "email": "fernando.mateo@uv.es",
           "phone": "+34 96 354 34 22",
@@ -541,8 +527,22 @@ window.UV_FALLBACK_DATA = {
           "tutoring": "Lunedì 09:00–12:00 (+ tutorías elettroniche via Aula Virtual / email)",
           "directoryUrl": "https://www.uv.es/uvweb/universidad/es/directorio-1285845048380.html",
           "subgroups": [
-            "A-P",
-            "A-T"
+            "A-T",
+            "A-P"
+          ]
+        },
+        {
+          "name": "Cristina Portalés Ricart",
+          "email": "cristina.portales@uv.es",
+          "phone": "+34 96 354 35 57",
+          "office": "IRTIC / ETSE-UV — Campus de Burjassot",
+          "department": "Departament d'Informàtica (IRTIC)",
+          "tutoring": "Orari pubblicati su Aula Virtual a inizio semestre · appuntamento rapido via email",
+          "directoryUrl": "https://www.uv.es/uvweb/universidad/es/directorio-1285845048380.html",
+          "subgroups": [
+            "A-T",
+            "A-L1",
+            "A-P"
           ]
         }
       ],
