@@ -14,7 +14,7 @@ window.UV_FALLBACK_DATA = {
     "termStart": "2027-02-01",
     "classesEnd": "2027-05-21",
     "erasmusEnd": "2027-07-02",
-    "generatedAt": "2026-12-26T06:30:00+00:00",
+    "generatedAt": "2026-12-27T06:31:47+00:00",
     "source": "Universitat de València — Live Official Endpoints"
   },
   "courses": [
