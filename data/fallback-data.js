@@ -14,7 +14,7 @@ window.UV_FALLBACK_DATA = {
     "termStart": "2027-02-01",
     "classesEnd": "2027-05-21",
     "erasmusEnd": "2027-07-02",
-    "generatedAt": "2026-12-27T06:31:47+00:00",
+    "generatedAt": "2026-12-28T06:54:39+00:00",
     "source": "Universitat de València — Live Official Endpoints"
   },
   "courses": [
@@ -304,9 +304,9 @@ window.UV_FALLBACK_DATA = {
           "tutoring": "Orari pubblicati su Aula Virtual a inizio semestre · sempre disponibile su appuntamento via email",
           "directoryUrl": "https://www.uv.es/uvweb/universidad/es/directorio-1285845048380.html",
           "subgroups": [
-            "A-P",
             "A-L5",
-            "A-T"
+            "A-T",
+            "A-P"
           ]
         }
       ],
@@ -527,9 +527,9 @@ window.UV_FALLBACK_DATA = {
           "tutoring": "Orari pubblicati su Aula Virtual a inizio semestre · appuntamento rapido via email",
           "directoryUrl": "https://www.uv.es/uvweb/universidad/es/directorio-1285845048380.html",
           "subgroups": [
-            "A-P",
             "A-L1",
-            "A-T"
+            "A-T",
+            "A-P"
           ]
         },
         {
@@ -541,8 +541,8 @@ window.UV_FALLBACK_DATA = {
           "tutoring": "Lunedì 09:00–12:00 (+ tutorías elettroniche via Aula Virtual / email)",
           "directoryUrl": "https://www.uv.es/uvweb/universidad/es/directorio-1285845048380.html",
           "subgroups": [
-            "A-P",
-            "A-T"
+            "A-T",
+            "A-P"
           ]
         }
       ],
@@ -723,8 +723,8 @@ window.UV_FALLBACK_DATA = {
           "tutoring": "Lunedì 09:00–10:30 (+ tutorías elettroniche)",
           "directoryUrl": "https://www.uv.es/uvweb/universidad/es/directorio-1285845048380.html",
           "subgroups": [
-            "BI-T",
-            "BI-I"
+            "BI-I",
+            "BI-T"
           ]
         }
       ],
