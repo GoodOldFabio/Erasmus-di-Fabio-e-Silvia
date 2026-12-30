@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "id": "gh-1",
+    "issueNumber": 1,
+    "issueUrl": "https://github.com/GoodOldFabio/Erasmus-di-Fabio-e-Silvia/issues/1",
+    "title": "Compleanno dell'amore mio",
+    "category": "fidanzata",
+    "who": "Fabio e Silvia",
+    "startDate": "2027-04-06",
+    "endDate": "2027-04-06",
+    "startTime": "00:00",
+    "endTime": "20:00",
+    "location": "Malaga",
+    "notes": "",
+    "source": "github"
+  }
+]

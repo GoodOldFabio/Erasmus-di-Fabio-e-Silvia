@@ -13,7 +13,7 @@
     "termStart": "2027-02-01",
     "classesEnd": "2027-05-21",
     "erasmusEnd": "2027-07-02",
-    "generatedAt": "2026-12-30T06:45:47+00:00",
+    "generatedAt": "2026-12-30T09:32:33+00:00",
     "source": "Universitat de València — Live Official Endpoints"
   },
   "courses": [
@@ -122,8 +122,8 @@
           "tutoring": "Martedì 09:00–12:00 (+ tutorías elettroniche via Aula Virtual / email)",
           "directoryUrl": "https://www.uv.es/uvweb/universidad/es/directorio-1285845048380.html",
           "subgroups": [
-            "BI-T",
-            "BI-I1"
+            "BI-I1",
+            "BI-T"
           ]
         }
       ],
@@ -304,8 +304,8 @@
           "directoryUrl": "https://www.uv.es/uvweb/universidad/es/directorio-1285845048380.html",
           "subgroups": [
             "A-T",
-            "A-L5",
-            "A-P"
+            "A-P",
+            "A-L5"
           ]
         }
       ],
@@ -540,8 +540,8 @@
           "directoryUrl": "https://www.uv.es/uvweb/universidad/es/directorio-1285845048380.html",
           "subgroups": [
             "A-T",
-            "A-P",
-            "A-L1"
+            "A-L1",
+            "A-P"
           ]
         }
       ],
@@ -3563,5 +3563,21 @@
       "severity": "ok"
     }
   ],
-  "sharedEvents": []
+  "sharedEvents": [
+    {
+      "id": "gh-1",
+      "issueNumber": 1,
+      "issueUrl": "https://github.com/GoodOldFabio/Erasmus-di-Fabio-e-Silvia/issues/1",
+      "title": "Compleanno dell'amore mio",
+      "category": "fidanzata",
+      "who": "Fabio e Silvia",
+      "startDate": "2027-04-06",
+      "endDate": "2027-04-06",
+      "startTime": "00:00",
+      "endTime": "20:00",
+      "location": "Malaga",
+      "notes": "",
+      "source": "github"
+    }
+  ]
 }
